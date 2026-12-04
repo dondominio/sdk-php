@@ -29,15 +29,11 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      */
     public function proxy($method, array $args = [])
     {
-        if ($method == 'list') {
+        if ($method === 'list') {
             $method = 'getList';
         }
 
-        if (!method_exists($this, $method)) {
-            trigger_error('Method ' . $method . ' not found', E_USER_ERROR);
-        }
-
-        return call_user_func_array([$this, $method], $args);
+        return parent::proxy($method, $args);
     }
 
     /**

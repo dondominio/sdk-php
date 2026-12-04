@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Calling an undefined module or method through `API` (e.g. `$api->foo_bar()`) now
   throws `\BadMethodCallException` instead of triggering a fatal `E_USER_ERROR`
   (deprecated in PHP 8.4).
+- `Response::output()` now throws `\InvalidArgumentException` for an unknown format
+  instead of triggering a fatal `E_USER_ERROR`.
 
 ## [2.0.13] - 2025-01-13
 ### Fixed
