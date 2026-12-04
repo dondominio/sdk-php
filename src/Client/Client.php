@@ -12,7 +12,7 @@ class Client implements \Dondominio\API\Client\Client_Interface
 {
     /**
      * cURL instance used by the client.
-     * @var resource
+     * @var \CurlHandle|null
      */
     protected $ch;
 
@@ -57,7 +57,7 @@ class Client implements \Dondominio\API\Client\Client_Interface
         $composer = @json_decode($composerFile, true);
         $this->userAgent['ClientVersion'] = (is_array($composer) && array_key_exists('version', $composer)) ? $composer['version'] : '';
 
-        $this->userAgent = array_merge($this->userAgent, $options['userAgent']);
+        $this->userAgent = array_merge($this->userAgent, $options['userAgent'] ?? []);
 
         $this->init();
     }
@@ -72,6 +72,10 @@ class Client implements \Dondominio\API\Client\Client_Interface
      */
     public function execute($url, array $args = [])
     {
+        if ($this->ch === null) {
+            $this->init();
+        }
+
         $ch = $this->ch;
 
         $extraOptions = [
@@ -165,7 +169,13 @@ class Client implements \Dondominio\API\Client\Client_Interface
             throw new \Exception('Curl Extension not found.');
         }
 
-        $this->ch = curl_init();
+        $ch = curl_init();
+
+        if ($ch === false) {
+            throw new \Dondominio\API\Exceptions\HttpError('Unable to initialize cURL');
+        }
+
+        $this->ch = $ch;
 
         curl_setopt($this->ch, CURLOPT_USERAGENT, $this->buildUserAgent());
         curl_setopt($this->ch, CURLOPT_POST, true);
@@ -173,7 +183,7 @@ class Client implements \Dondominio\API\Client\Client_Interface
         curl_setopt($this->ch, CURLOPT_RETURNTRANSFER, true);
 
         if (!$this->options['verifySSL']) {
-            curl_setopt($this->ch, CURLOPT_SSL_VERIFYPEER, 0);
+            curl_setopt($this->ch, CURLOPT_SSL_VERIFYPEER, false);
             curl_setopt($this->ch, CURLOPT_SSL_VERIFYHOST, 0);
         }
 
@@ -211,10 +221,7 @@ class Client implements \Dondominio\API\Client\Client_Interface
 
     public function close()
     {
-        if ($this->ch) {
-            curl_close($this->ch);
-            $this->ch = null;
-        }
+        $this->ch = null;
     }
 
     public function __destruct()
