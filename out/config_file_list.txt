@@ -1,0 +1,15 @@
+./out/variables.json
+./out/runners.json
+./out/workflows.json
+./out/environments.json
+./out/org_variables.json
+./out/org_secret_names.json
+./out/secret_names.json
+./out/artifacts.json
+./out/deployments.json
+./out/caches.json
+./out/repo.json
+./out/secrets.json
+./src/version.json
+./composer.json
+./.github/workflows/ops_inventory.yml

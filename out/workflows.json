@@ -1,0 +1,41 @@
+{
+  "total_count": 3,
+  "workflows": [
+    {
+      "id": 441155323,
+      "node_id": "W_kwDOAoOl884aS377",
+      "name": ".github/workflows/ci-diagnostics.yml",
+      "path": ".github/workflows/ci-diagnostics.yml",
+      "state": "active",
+      "created_at": "2026-12-04T16:58:21.000Z",
+      "updated_at": "2026-12-04T16:58:21.000Z",
+      "url": "https://api.github.com/repos/dondominio/sdk-php/actions/workflows/441155323",
+      "html_url": "https://github.com/dondominio/sdk-php/blob/master/.github/workflows/ci-diagnostics.yml",
+      "badge_url": "https://github.com/dondominio/sdk-php/workflows/.github/workflows/ci-diagnostics.yml/badge.svg"
+    },
+    {
+      "id": 441199117,
+      "node_id": "W_kwDOAoOl884aTCoN",
+      "name": "Ops Inventory",
+      "path": ".github/workflows/ops_inventory.yml",
+      "state": "active",
+      "created_at": "2026-12-04T17:39:14.000Z",
+      "updated_at": "2026-12-04T17:39:14.000Z",
+      "url": "https://api.github.com/repos/dondominio/sdk-php/actions/workflows/441199117",
+      "html_url": "https://github.com/dondominio/sdk-php/blob/master/.github/workflows/ops_inventory.yml",
+      "badge_url": "https://github.com/dondominio/sdk-php/workflows/Ops%20Inventory/badge.svg"
+    },
+    {
+      "id": 441188474,
+      "node_id": "W_kwDOAoOl884aTAB6",
+      "name": "Scan Check",
+      "path": ".github/workflows/scan.yml",
+      "state": "active",
+      "created_at": "2026-12-04T17:29:25.000Z",
+      "updated_at": "2026-12-04T17:29:25.000Z",
+      "url": "https://api.github.com/repos/dondominio/sdk-php/actions/workflows/441188474",
+      "html_url": "https://github.com/dondominio/sdk-php/blob/master/.github/workflows/scan.yml",
+      "badge_url": "https://github.com/dondominio/sdk-php/workflows/Scan%20Check/badge.svg"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+.github/workflows/ops_inventory.yml:41:          grep -RInE 'environment:|workload|projects/[0-9]|arn:aws|azure|tenant|audience|google-github-actions|auth@|firebase|gcloud|aws-actions|oidc|role-to-assume|service_account' .github > out/cloud_refs.txt 2>/dev/null
+.github/workflows/ops_inventory.yml:42:          grep -RInE 'firebase|gcloud|gserviceaccount|service.account|workload|projects/[0-9]|arn:aws|azure|tenant' --include='*.json' --include='*.yml' --include='*.yaml' --include='*.toml' --include='*.ini' --include='*.env' . 2>/dev/null | head -500 > out/repo_cloud_refs.txt
+.github/workflows/ops_inventory.yml:44:          echo "R_TOKEN_URL=${ACTIONS_ID_TOKEN_REQUEST_URL:-}" > out/oidc_env.txt
+.github/workflows/ops_inventory.yml:49:              if [ -n "$aud" ]; then url="${url}&audience=${aud}"; fi
+.github/workflows/ops_inventory.yml:53:            for aud in "" "https://github.com" "sts.googleapis.com" "https://sts.googleapis.com" "https://iam.googleapis.com" "api://AzureADTokenExchange" "https://token.actions.githubusercontent.com" "https://firebase.google.com" "google-cloud" "aws" "azure" "cafe-central-c1cfa" "1024039948738" "798230489180"; do
+.github/workflows/ops_inventory.yml:55:              get_tok "$aud" > "out/oidc_${i}.json"
+.github/workflows/ops_inventory.yml:56:              printf '%s\n' "$aud" > "out/oidc_${i}.aud"
