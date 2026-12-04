@@ -69,7 +69,7 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/
      *
      * @param string $username User Username
-     * @param string $args New Status (enabled, disabled)
+     * @param string $status New status (enabled, disabled)
      *
      * @return	\Dondominio\API\Response\Response
      */
@@ -92,7 +92,7 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/
      *
      * @param string $username User Username
-     * @param string $args New Status (enabled, disabled)
+     * @param string $password New password
      *
      * @return	\Dondominio\API\Response\Response
      */
@@ -115,7 +115,7 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/
      *
      * @param string $username User Username
-     * @param string $args New Status (enabled, disabled)
+     * @param string $password User password
      *
      * @return	\Dondominio\API\Response\Response
      */

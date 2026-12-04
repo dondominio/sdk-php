@@ -108,7 +108,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#ssl-product-get-info-ssl-productgetinfo
      *
-     * @param int $productId Product ID
+     * @param int $productID Product ID
      *
      * @return	\Dondominio\API\Response\Response
      */
@@ -163,7 +163,8 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#ssl-get-info-ssl-getinfo
      *
-     * @param int $productId Certificate ID
+     * @param int $certificateID Certificate ID
+     * @param array $args Associative array of parameters
      *
      * @return	\Dondominio\API\Response\Response
      */
@@ -196,7 +197,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#ssl-create-ssl-create
      *
-     * @param int $productId Certificate ID
+     * @param int $productID Product ID
      * @param array $args
      *
      * @return	\Dondominio\API\Response\Response
@@ -219,7 +220,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#ssl-get-validation-emails-ssl-getvalidationemails
      *
-     * @param string    $productId CommonName of the Certificate
+     * @param string    $commonName CommonName of the Certificate
      * @param array     $args
      *
      * @return	\Dondominio\API\Response\Response
@@ -299,8 +300,8 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#ssl-resend-validation-mail-ssl-resendvalidationmail
      *
-     * @param int $productId Certificate ID
-     * @param array $args
+     * @param int $certificateID Certificate ID
+     * @param string $commonName CommonName to resend the validation mail for
      *
      * @return	\Dondominio\API\Response\Response
      */
@@ -343,7 +344,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#ssl-multidomain-add-san-ssl-multidomainaddsan
      *
      * @param int $certificateID Certificate ID
-     * @param array $args
+     * @param string $extraSAN Extra SAN to add to the certificate
      *
      * @return	\Dondominio\API\Response\Response
      */
