@@ -173,7 +173,7 @@ class Response
 
     /**
      * Get the "errorCode" parameter from the response.
-     * @return string
+     * @return int|string|null
      */
     public function getErrorCode()
     {
@@ -182,7 +182,7 @@ class Response
 
     /**
      * Get the "errorCodeMsg" parameter from the response.
-     * @return string
+     * @return string|null
      */
     public function getErrorCodeMsg()
     {
@@ -191,7 +191,7 @@ class Response
 
     /**
      * Get the "action" parameter from the response.
-     * @return string
+     * @return string|null
      */
     public function getAction()
     {
