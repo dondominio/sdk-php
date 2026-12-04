@@ -45,7 +45,7 @@ abstract class AbstractWrapper
     /**
      * Output the response in the appropriate format.
      * @param string $response Response in JSON format
-     * @return string|array|Dondominio\API\Response\Response
+     * @return \Dondominio\API\Response\Response
      */
     protected function output($response)
     {
@@ -59,8 +59,9 @@ abstract class AbstractWrapper
      * Simulates an error from the API for internal purposes.
      * This makes an error produced by the client compatible with the
      * DonDominioResponse object.
-     * @param string $message Error message
+     * @param string $errorCodeMsg Error message
      * @param integer $errorCode Optional error code
+     * @param array $messages Optional list of detailed error messages
      * @return string
      */
     protected function error($errorCodeMsg, $errorCode = -1, array $messages = [])
@@ -90,7 +91,7 @@ abstract class AbstractWrapper
             $errors = $this->validate($params, $map);
         }
 
-        if (is_array($errors) && count($errors) > 0) {
+        if (count($errors) > 0) {
             return $this->output($this->error('Validation error', -1, $errors));
         }
 

@@ -164,7 +164,7 @@ class Response
 
     /**
      * Get the "success" parameter from the response.
-     * @return boolean
+     * @return bool|null
      */
     public function getSuccess()
     {
@@ -200,7 +200,7 @@ class Response
 
     /**
      * Get the "version" parameter from the response.
-     * @return string
+     * @return string|null
      */
     public function getVersion()
     {
@@ -251,8 +251,9 @@ class Response
 
     /**
      * Output the response in the specified format.
-     * @param string $method Output filter
+     * @param string $format Output format (JSON, XML, TXT, Array)
      * @param array $args Optional arguments for the call
+     * @return mixed
      */
     public function output($format, array $args = [])
     {
