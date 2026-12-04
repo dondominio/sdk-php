@@ -6,6 +6,6 @@
  * @subpackage Exceptions
  */
 
-namespace Dondominio\API\Exceptions\SSl;
+namespace Dondominio\API\Exceptions\SSL;
 
 class NotFound extends \Dondominio\API\Exceptions\SSL\Error {}
