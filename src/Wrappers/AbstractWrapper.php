@@ -168,7 +168,7 @@ abstract class AbstractWrapper
 
                         case 'integer':
                         case 'int':
-                            if (!is_integer($value)) {
+                            if (!is_int($value)) {
                                 $errors[] = sprintf('Parameter "%s" must be an integer', $parameter['name']);
                             }
 
