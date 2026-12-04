@@ -980,10 +980,8 @@ class Domain extends AbstractWrapper
      * merged with more parameters.
      *
      * @param string $domain Domain name or Domain ID
-     *
-     * @return array
      */
-    protected function getDomainOrDomainID($domain)
+    protected function getDomainOrDomainID($domain): array
     {
         if (strpos($domain, '.')) {
             return ['domain' => $domain];

@@ -5,7 +5,7 @@ declare(strict_types=1);
 /*
  * Dondominio\API autoloader
  */
-spl_autoload_register(function ($class) {
+spl_autoload_register(function ($class): void {
     $prefix = 'Dondominio\\API\\';
     $prefixLength = strlen($prefix);
 

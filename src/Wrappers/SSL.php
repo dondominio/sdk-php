@@ -55,7 +55,6 @@ class SSL extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#csr-create-ssl-csrcreate
      * @link http://en.wikipedia.org/wiki/Certificate_signing_request
      *
-     * @param array $args
      *
      * @return	Response
      */
@@ -87,7 +86,6 @@ class SSL extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#ssl-product-list-ssl-productlist
      *
-     * @param array $args
      *
      * @return	Response
      */
@@ -138,7 +136,6 @@ class SSL extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#ssl-list-ssl-list
      *
-     * @param array $args
      *
      * @return	Response
      */
@@ -200,7 +197,6 @@ class SSL extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#ssl-create-ssl-create
      *
      * @param int $productID Product ID
-     * @param array $args
      *
      * @return	Response
      */
@@ -223,7 +219,6 @@ class SSL extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#ssl-get-validation-emails-ssl-getvalidationemails
      *
      * @param string    $commonName CommonName of the Certificate
-     * @param array     $args
      *
      * @return	Response
      */
@@ -249,7 +244,6 @@ class SSL extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#ssl-change-validation-method-ssl-changevalidationmethod
      *
-     * @param array $args
      *
      * @return	Response
      */
@@ -283,7 +277,6 @@ class SSL extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#ssl-renew-ssl-renew
      *
      * @param int $certificateID Certificate ID
-     * @param array $args
      *
      * @return	Response
      */
@@ -326,7 +319,6 @@ class SSL extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#ssl-reissue-ssl-reissue
      *
      * @param int $certificateID Certificate ID
-     * @param array $args
      *
      * @return	Response
      */
@@ -365,8 +357,6 @@ class SSL extends AbstractWrapper
 
     /**
      * Return a map to validate params for create and renew SSL Certificates
-     *
-     * @return	array
      */
     protected function getCreateSSLMap(): array
     {

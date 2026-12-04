@@ -27,7 +27,6 @@ class User extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/
      *
-     * @param array $args
      *
      * @return	Response
      */
@@ -180,7 +179,6 @@ class User extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/
      *
      * @param string $username User Username
-     * @param array $args
      *
      * @return	Response
      */
@@ -260,7 +258,6 @@ class User extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/
      *
      * @param string $username User Username
-     * @param array $args
      *
      * @return	Response
      */

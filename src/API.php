@@ -89,7 +89,7 @@ class API
         $this->user = new User($this);
     }
 
-    public function close()
+    public function close(): void
     {
         if (is_object($this->client)) {
             $this->client->close();
@@ -102,7 +102,7 @@ class API
      * @param string $key Name of the option
      * @param mixed $value New value for the option
      */
-    public function setOption($key, $value)
+    public function setOption($key, $value): void
     {
         $this->options[$key] = $value;
     }
@@ -148,7 +148,7 @@ class API
      * @param array $args Arguments passed to the method
      * @return Response
      */
-    public function __call($method, array $args = [])
+    public function __call(string $method, array $args = [])
     {
         if (!str_contains($method, '_')) {
             throw new \BadMethodCallException('Invalid call: ' . $method);
@@ -186,7 +186,7 @@ class API
     /**
      * Check for requirements and valid settings.
      */
-    public function info()
+    public function info(): void
     {
         $phpMinVersion = "8.4.0";
         $phpVersionCheck = version_compare(PHP_VERSION, $phpMinVersion, ">=");

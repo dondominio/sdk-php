@@ -21,7 +21,7 @@ class OutputFilterTXT extends OutputFilter
      * @param array|null $result Array containing the response returned by the API
      * @return string|false Plain text, or false if $result is not an array
      */
-    public function render($result)
+    public function render($result): string|false
     {
         if (!is_array($result)) {
             return false;
@@ -33,7 +33,7 @@ class OutputFilterTXT extends OutputFilter
     /**
      * This is a custom method created for this example.
      */
-    protected function toTXT($item, $indentation = 0) {
+    protected function toTXT($item, $indentation = 0): string {
         $txt = '';
 
         if (is_array($item)) {

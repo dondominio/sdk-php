@@ -21,7 +21,7 @@ class OutputFilterXML extends OutputFilter
      * @param array|null $result Array containing the response returned by the API
      * @return string|false Valid XML string, or false if $result is not an array
      */
-    public function render($result)
+    public function render($result): string|false
     {
         if (!is_array($result)) {
             return false;

@@ -73,7 +73,7 @@ class Client implements Client_Interface
      * @throws Error on
      * @return string|false JSON response, or false if the request failed
      */
-    public function execute($url, array $args = [])
+    public function execute($url, array $args = []): string|false
     {
         if ($this->ch === null) {
             $this->init();
@@ -142,17 +142,15 @@ class Client implements Client_Interface
      * @param string $value Name of the User Agent
      * @param string $version Version
      */
-    public function addUserAgent($value, $version)
+    public function addUserAgent($value, $version): void
     {
         $this->userAgent[$value] = $version;
     }
 
     /**
      * Build the user agent string from the array.
-     *
-     * @return string
      */
-    protected function buildUserAgent()
+    protected function buildUserAgent(): string
     {
         $userAgentString = '';
 
@@ -222,7 +220,7 @@ class Client implements Client_Interface
         }
     }
 
-    public function close()
+    public function close(): void
     {
         $this->ch = null;
     }
