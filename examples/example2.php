@@ -28,7 +28,7 @@ try {
     die('Error found: ' . $e->getMessage());
 }
 
-if (count($domains > 0) && $domains[0]['available']) {
+if (is_array($domains) && count($domains) > 0 && $domains[0]['available']) {
     //The domain is available to register
     $data = [
         'period' => 1,
