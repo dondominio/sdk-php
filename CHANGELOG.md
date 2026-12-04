@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- **Breaking change**: PHP 8.4 or higher is now required.
+- Declare required PHP extensions in `composer.json`: `ext-curl`, `ext-filter`, `ext-json`.
+- Suggest `ext-simplexml` and `ext-dom` for XML output (`OutputFilterXML`).
 
 ## [2.0.13] - 2025-01-13
 ### Fixed
