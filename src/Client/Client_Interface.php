@@ -14,7 +14,7 @@ interface Client_Interface
      * Call an API endpoint.
      * @param string $url URL to be requested
      * @param array $args Arguments to be passed along the request
-     * @return \Dondominio\API\Response\Response
+     * @return string|false JSON response, or false if the request failed
      */
     public function execute($url, array $args = []);
 }

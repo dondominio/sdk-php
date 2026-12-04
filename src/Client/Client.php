@@ -68,7 +68,7 @@ class Client implements \Dondominio\API\Client\Client_Interface
      * @param array $args Parameters to be submitted along the request
      * @throws \Dondominio\API\Exceptions\HttpError on connection error
      * @throws \Dondominio\API\Exceptions\Error on
-     * @return array|string
+     * @return string|false JSON response, or false if the request failed
      */
     public function execute($url, array $args = [])
     {
