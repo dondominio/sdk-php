@@ -279,7 +279,6 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#transfer-restart-domain-transferrestart
      *
      * @param string $domain Domain name to update
-     * @param string $updateType Type of information to modify (contact, nameservers, transferBlock, block, whoisPrivacy)
      * @param array $args Associative array of parameters
      *
      * @return \Dondominio\API\Response\Response
@@ -303,6 +302,8 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * Accepts an associative array with the following parameters:
      *
      * ! = required
+     * ! updateType		string		One of: contact, nameservers, transferBlock, block, whoisPrivacy, renewalMode, tag, viewWhois
+     *
      * [updateType = contact]
      * - owner			array		Associative array of owner contact information.
      * - admin			array		Associative array of administrator contact infromation.
@@ -325,7 +326,6 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
         * @link https://dondominio.dev/es/api/docs/api/#update-domain-update
         *
         * @param string $domain Domain name to update
-        * @param string $updateType Type of information to modify (contact, nameservers, transferBlock, block, whoisPrivacy)
         * @param array $args Associative array of parameters
         *
         * @return \Dondominio\API\Response\Response
@@ -533,13 +533,13 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * Accepts an associative array with the following parameters:
      *
      * ! = required
+     * ! name			string		Name of the gluerecord
      * ! ipv4			IPv4		IPv4 address for the DNS server
      * - ipv6			IPv6		IPv6 address for the DNS server
      *
      * @link https://dondominio.dev/es/api/docs/api/#gluerecord-create-domain-gluerecordcreate
      *
      * @param string $domain Domain name or Domain ID to be modified
-     * @param string $name Name of the gluerecord to be created
      * @param array $args Associative array of parameters
      *
      * @return \Dondominio\API\Response\Response
@@ -564,13 +564,13 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * Accepts an associative array with the following parameters:
      *
      * ! = required
+     * ! name			string		Name of the gluerecord
      * ! ipv4			IPv4		IPv4 address for the DNS server
      * - ipv6			IPv6		IPv6 address for the DNS server
      *
      * @link https://dondominio.dev/es/api/docs/api/#gluerecord-update-domain-gluerecordupdate
      *
      * @param string $domain Domain name or Domain ID to be modified
-     * @param string $name Name of the gluerecord to be updated
      * @param array $args Associative array of parameters
      *
      * @return \Dondominio\API\Response\Response
@@ -592,11 +592,15 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
 
     /**
      * Deletes an existing gluerecord for a domain.
+     * Accepts an associative array with the following parameters:
+     *
+     * ! = required
+     * ! name			string		Name of the gluerecord to be deleted
      *
      * @link https://dondominio.dev/es/api/docs/api/#gluerecord-delete-domain-gluerecorddelete
      *
      * @param string $domain Domain name or Domain ID to be modified
-     * @param string $name Name of the gluerecord to be deleted
+     * @param array $args Associative array of parameters
      *
      * @return \Dondominio\API\Response\Response
      */
@@ -840,12 +844,12 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * Accepts an associative array with the following parameters:
      *
      * ! = required
+     * ! curExpDate	date		Current expiration date (YYYYMMDD or YYYY-MM-DD)
      * - period		integer		Number of years to renew the domain for
      *
      * @link https://dondominio.dev/es/api/docs/api/#renew-domain-renew
      *
      * @param string $domain Domain name or Domain ID to renew
-     * @param string $curExpDate Current expiration date for this domain
      * @param array $args Associative array of parameters
      *
      * @return \Dondominio\API\Response\Response
