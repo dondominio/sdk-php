@@ -17,14 +17,16 @@
 
 namespace Dondominio\API\Wrappers;
 
-class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
+use Dondominio\API\Response\Response;
+
+class Domain extends AbstractWrapper
 {
     /**
      * Rewriting the proxy method for specific needs.
      * @param string $method Method name
      * @param array $args Array of arguments passed to the method
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     public function proxy($method, array $args = [])
     {
@@ -42,7 +44,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $domain Domain name to check
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function check($domain)
     {
@@ -62,7 +64,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $domain Domain name to check
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function checkForTransfer($domain)
     {
@@ -84,18 +86,18 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * - premium		boolean 	Must be true to register premium domains.
      * - nameservers	string	 	Comma-separated list of DNS servers (min 2, max 7).
      *								Use "parking" for redirection & parking service.
-        * ! owner			array		Associative array of owner contact information.
-        * - admin			array		Associative array of administrator contact infromation.
-        * - tech			array		Associative array of technical contact information.
-        * - billing		array		Associative array of billing contact information.
-        *
-        * @link https://dondominio.dev/es/api/docs/api/#create-domain-create
-        *
-        * @param string $domain Domain name to register
-        * @param array $args Associative array of parameters
-        *
-        * @return \Dondominio\API\Response\Response
-        */
+     * ! owner			array		Associative array of owner contact information.
+     * - admin			array		Associative array of administrator contact infromation.
+     * - tech			array		Associative array of technical contact information.
+     * - billing		array		Associative array of billing contact information.
+     *
+     * @link https://dondominio.dev/es/api/docs/api/#create-domain-create
+     *
+     * @param string $domain Domain name to register
+     * @param array $args Associative array of parameters
+     *
+     * @return Response
+     */
     protected function create($domain, array $args = [])
     {
         $_params = array_merge([
@@ -179,20 +181,20 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * ! = required
      * - nameservers	string	 	Comma-separated list of DNS servers (min 2, max 7).
      *								Use "parking" for redirection & parking service.
-        *								Use "keepns" to leave the DNS servers unmodified.
-        * - authcode		string		Authcode for the Domain, if necessary.
-        * ! owner			array		Associative array of owner contact information.
-        * - admin			array		Associative array of administrator contact infromation.
-        * - tech			array		Associative array of technical contact information.
-        * - billing		array		Associative array of billing contact information.
-        *
-        * @link https://dondominio.dev/es/api/docs/api/#transfer-domain-transfer
-        *
-        * @param string $domain Domain name to transfer
-        * @param array $args Associative array of parameters
-        *
-        * @return \Dondominio\API\Response\Response
-        */
+     *								Use "keepns" to leave the DNS servers unmodified.
+     * - authcode		string		Authcode for the Domain, if necessary.
+     * ! owner			array		Associative array of owner contact information.
+     * - admin			array		Associative array of administrator contact infromation.
+     * - tech			array		Associative array of technical contact information.
+     * - billing		array		Associative array of billing contact information.
+     *
+     * @link https://dondominio.dev/es/api/docs/api/#transfer-domain-transfer
+     *
+     * @param string $domain Domain name to transfer
+     * @param array $args Associative array of parameters
+     *
+     * @return Response
+     */
     protected function transfer($domain, array $args = [])
     {
         $_params = array_merge([
@@ -281,7 +283,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain name to update
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function transferRestart($domain, array $args = [])
     {
@@ -313,23 +315,23 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * [updateType = nameservers]
      * ! nameservers	string	 	Comma-separated list of DNS servers (min 2, max 7).
      *								Use "default" to assign DonDominio/MrDomain hosting values.
-        *
-        * [updateType = transferBlock]
-        * ! transferBlock	boolean		Enables or disables the transfer block for the domain.
-        *
-        * [updateType = block]
-        * ! block			boolean		Enables or disables the domain block.
-        *
-        * [updateType = whoisPrivacy]
-        * ! whoisPrivacy	boolean		Enables or disables the whoisPrivacy service for the domain.
-        *
-        * @link https://dondominio.dev/es/api/docs/api/#update-domain-update
-        *
-        * @param string $domain Domain name to update
-        * @param array $args Associative array of parameters
-        *
-        * @return \Dondominio\API\Response\Response
-        */
+     *
+     * [updateType = transferBlock]
+     * ! transferBlock	boolean		Enables or disables the transfer block for the domain.
+     *
+     * [updateType = block]
+     * ! block			boolean		Enables or disables the domain block.
+     *
+     * [updateType = whoisPrivacy]
+     * ! whoisPrivacy	boolean		Enables or disables the whoisPrivacy service for the domain.
+     *
+     * @link https://dondominio.dev/es/api/docs/api/#update-domain-update
+     *
+     * @param string $domain Domain name to update
+     * @param array $args Associative array of parameters
+     *
+     * @return Response
+     */
     protected function update($domain, array $args = [])
     {
         $_params = array_merge($this->getDomainOrDomainID($domain), $this->flattenContacts($args));
@@ -422,7 +424,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain name or Domain ID to be modified
      * @param array $nameservers Array containing the nameservers
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function updateNameServers($domain, array $nameservers = [])
     {
@@ -454,7 +456,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain name or Domain ID to be modified
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function updateContacts($domain, array $args = [])
     {
@@ -542,7 +544,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain name or Domain ID to be modified
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function glueRecordCreate($domain, array $args = [])
     {
@@ -573,7 +575,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain name or Domain ID to be modified
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function glueRecordUpdate($domain, array $args = [])
     {
@@ -602,7 +604,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain name or Domain ID to be modified
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function glueRecordDelete($domain, array $args = [])
     {
@@ -630,13 +632,13 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * - renewable		boolean		Set to true to get only renewable domains
      * - infoType		string		Type of information to get. Accepted values:
      *								status, contact, nameservers, authcode, service, gluerecords.
-        *
-        * @link https://dondominio.dev/es/api/docs/api/#list-domain-list
-        *
-        * @param array $args Associative array of parameters
-        *
-        * @return \Dondominio\API\Response\Response
-        */
+     *
+     * @link https://dondominio.dev/es/api/docs/api/#list-domain-list
+     *
+     * @param array $args Associative array of parameters
+     *
+     * @return Response
+     */
     protected function getList(array $args = [])
     {
         $_params = $args;
@@ -666,14 +668,14 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * ! = required
      * - infoType		string		Type of information to get. Accepted values:
      *								status, contact, nameservers, authcode, service, gluerecords, dnssec.
-        *
-        * @link https://dondominio.dev/es/api/docs/api/#get-info-domain-getinfo
-        *
-        * @param string $domain Domain name or Domain ID to get the information from
-        * @param array $args Associative array of parameters
-        *
-        * @return \Dondominio\API\Response\Response
-        */
+     *
+     * @link https://dondominio.dev/es/api/docs/api/#get-info-domain-getinfo
+     *
+     * @param string $domain Domain name or Domain ID to get the information from
+     * @param array $args Associative array of parameters
+     *
+     * @return Response
+     */
     protected function getInfo($domain, array $args = [])
     {
         $_params = array_merge($this->getDomainOrDomainID($domain), $args);
@@ -694,7 +696,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $domain Domain name or Domain ID to get the authcode for
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function getAuthCode($domain)
     {
@@ -715,7 +717,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $domain Domain name or Domain ID to get the nameservers for
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function getNameServers($domain)
     {
@@ -736,7 +738,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $domain Domain name or Domain ID to get the gluerecords for
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function getGlueRecords($domain)
     {
@@ -757,7 +759,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $domain Domain name or Domain ID to get the dnssec for
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function getDnsSec($domain)
     {
@@ -786,7 +788,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain name or Domain ID to which attach the DNSSEC entry
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function dnsSecCreate($domain, array $args = [])
     {
@@ -820,7 +822,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain name or Domain ID containing the DNSSEC entry
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function dnsSecDelete($domain, array $args = [])
     {
@@ -852,7 +854,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain name or Domain ID to renew
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function renew($domain, array $args = [])
     {
@@ -877,7 +879,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $domain Domain name to be queried
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function whois($domain)
     {
@@ -897,7 +899,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $domain Domain or Domain ID to send the verification email for
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function resendVerificationMail($domain)
     {
@@ -923,7 +925,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain name or Domain ID
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function getHistory($domain, array $args = [])
     {
@@ -950,7 +952,7 @@ class Domain extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function listDeleted(array $args = [])
     {

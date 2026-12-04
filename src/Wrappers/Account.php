@@ -10,14 +10,16 @@
 
 namespace Dondominio\API\Wrappers;
 
-class Account extends \Dondominio\API\Wrappers\AbstractWrapper
+use Dondominio\API\Response\Response;
+
+class Account extends AbstractWrapper
 {
     /**
      * Get the account information.
      *
      * @link https://dondominio.dev/es/api/docs/api/#info-account-info
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function info()
     {
@@ -36,7 +38,7 @@ class Account extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#zones-account-zones
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function zones(array $args = [])
     {
@@ -55,7 +57,7 @@ class Account extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function promos()
     {

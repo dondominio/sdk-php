@@ -8,4 +8,4 @@
 
 namespace Dondominio\API\Exceptions\Service;
 
-class CreateError extends \Dondominio\API\Exceptions\Service\Error {}
+class CreateError extends Error {}

@@ -10,7 +10,9 @@
 
 namespace Dondominio\API\Wrappers;
 
-class User extends \Dondominio\API\Wrappers\AbstractWrapper
+use Dondominio\API\Response\Response;
+
+class User extends AbstractWrapper
 {
     /**
      * User list
@@ -21,12 +23,12 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      * - status			    string		User Status (enabled, disabled)
      * - username		    string		User Username
      * - domainName		    string		Domain assigned to the user
-     * 
+     *
      * @link https://dondominio.dev/es/api/docs/api/
      *
      * @param array $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function list(array $args = [])
     {
@@ -48,7 +50,7 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $username User Username
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function getInfo(string $username)
     {
@@ -71,7 +73,7 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $username User Username
      * @param string $status New status (enabled, disabled)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function updateStatus(string $username, string $status)
     {
@@ -94,7 +96,7 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $username User Username
      * @param string $password New password
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function updatePassword(string $username, string $password)
     {
@@ -117,7 +119,7 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $username User Username
      * @param string $password User password
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function create(string $username, string $password)
     {
@@ -139,7 +141,7 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $username User Username
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function delete(string $username)
     {
@@ -173,13 +175,13 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      * - service_ddbb           string
      * - servicemail_accounts   string
      * - servicemail_alias      string
-     * 
+     *
      * @link https://dondominio.dev/es/api/docs/api/
      *
      * @param string $username User Username
      * @param array $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function addDomain(string $username, array $args = [])
     {
@@ -211,13 +213,13 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
 
     /**
      * Delete domain to User
-     * 
+     *
      * @link https://dondominio.dev/es/api/docs/api/
      *
      * @param string $username User Username
      * @param string $domainName Domain Name
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function deleteDomain(string $username, string $domainName)
     {
@@ -253,13 +255,13 @@ class User extends \Dondominio\API\Wrappers\AbstractWrapper
      * - service_ddbb           string
      * - servicemail_accounts   string
      * - servicemail_alias      string
-     * 
+     *
      * @link https://dondominio.dev/es/api/docs/api/
      *
      * @param string $username User Username
      * @param array $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function updateDomain(string $username, array $args = [])
     {

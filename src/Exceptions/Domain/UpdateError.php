@@ -8,4 +8,4 @@
 
 namespace Dondominio\API\Exceptions\Domain;
 
-class UpdateError extends \Dondominio\API\Exceptions\Domain\Error {}
+class UpdateError extends Error {}

@@ -8,7 +8,10 @@
 
 namespace Dondominio\API\Client;
 
-class Client implements \Dondominio\API\Client\Client_Interface
+use Dondominio\API\Exceptions\HttpError;
+use Dondominio\API\Exceptions\Error;
+
+class Client implements Client_Interface
 {
     /**
      * cURL instance used by the client.
@@ -66,8 +69,8 @@ class Client implements \Dondominio\API\Client\Client_Interface
      * Call an API endpoint.
      * @param string $url URL to be requested
      * @param array $args Parameters to be submitted along the request
-     * @throws \Dondominio\API\Exceptions\HttpError on connection error
-     * @throws \Dondominio\API\Exceptions\Error on
+     * @throws HttpError on connection error
+     * @throws Error on
      * @return string|false JSON response, or false if the request failed
      */
     public function execute($url, array $args = [])
@@ -119,7 +122,7 @@ class Client implements \Dondominio\API\Client\Client_Interface
         //Checking for errors in cURL
         if ($curl_errno !== 0) {
             if ($this->options['throwExceptions']) {
-                throw new \Dondominio\API\Exceptions\HttpError('cURL error (' . $curl_errno . '): ' . $curl_error);
+                throw new HttpError('cURL error (' . $curl_errno . '): ' . $curl_error);
             }
 
             return json_encode([
@@ -172,7 +175,7 @@ class Client implements \Dondominio\API\Client\Client_Interface
         $ch = curl_init();
 
         if ($ch === false) {
-            throw new \Dondominio\API\Exceptions\HttpError('Unable to initialize cURL');
+            throw new HttpError('Unable to initialize cURL');
         }
 
         $this->ch = $ch;

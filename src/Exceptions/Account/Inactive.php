@@ -8,4 +8,4 @@
 
 namespace Dondominio\API\Exceptions\Account;
 
-class Inactive extends \Dondominio\API\Exceptions\Account\Error {}
+class Inactive extends Error {}

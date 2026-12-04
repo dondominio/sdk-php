@@ -17,7 +17,9 @@
 
 namespace Dondominio\API\Wrappers;
 
-class Service extends \Dondominio\API\Wrappers\AbstractWrapper
+use Dondominio\API\Response\Response;
+
+class Service extends AbstractWrapper
 {
     /**
      * Rewriting the proxy method for specific needs.
@@ -25,7 +27,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$method				Method name
      * @param	array		$args				Array of arguments passed to the method
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     public function proxy($method, array $args = [])
     {
@@ -52,7 +54,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function getList(array $args = [])
     {
@@ -83,7 +85,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function getInfo($serviceName, array $args = [])
     {
@@ -112,7 +114,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function create($serviceName, array $args = [])
     {
@@ -141,7 +143,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function renew($serviceName, array $args = [])
     {
@@ -169,7 +171,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of arguments (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function upgrade($serviceName, array $args = [])
     {
@@ -198,7 +200,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function update($serviceName, array $args = [])
     {
@@ -223,7 +225,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param	string		$serviceName		Name of the service
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function parkingGetInfo($serviceName)
     {
@@ -248,7 +250,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function parkingUpdate($serviceName, array $args = [])
     {
@@ -277,7 +279,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function webConstructorLogin($serviceName, array $args = [])
     {
@@ -308,7 +310,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function ftpList($serviceName, array $args = [])
     {
@@ -334,7 +336,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function ftpGetInfo($serviceName, $entityID)
     {
@@ -366,7 +368,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function ftpCreate($serviceName, array $args = [])
     {
@@ -400,7 +402,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$entityID			Entity identifier
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function ftpUpdate($serviceName, $entityID, array $args = [])
     {
@@ -427,7 +429,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function ftpDelete($serviceName, $entityID)
     {
@@ -458,7 +460,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function ddbbList($serviceName, array $args = [])
     {
@@ -484,7 +486,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function ddbbGetInfo($serviceName, $entityID)
     {
@@ -514,7 +516,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function ddbbCreate($serviceName, array $args = [])
     {
@@ -544,7 +546,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function ddbbUpdate($serviceName, $entityID, array $args = [])
     {
@@ -572,7 +574,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function ddbbDelete($serviceName, $entityID)
     {
@@ -603,7 +605,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function subdomainList($serviceName, array $args = [])
     {
@@ -629,7 +631,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function subdomainGetInfo($serviceName, $entityID)
     {
@@ -657,13 +659,13 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * - sslKey			    string		.key Certificate file ( required if sslCert is send )
      * - sslCertChain		string		.ca.crt Certificate file ( required if sslCert is send )
      * - sslPath			string		FTP path where the subdomain will load with https ( required if sslCert is send )
-     * 
+     *
      * @link https://dondominio.dev/es/api/docs/api/#subdomain-create-service-subdomaincreate
      *
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function subdomainCreate($serviceName, array $args = [])
     {
@@ -700,7 +702,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function subdomainUpdate($serviceName, $entityID, array $args = [])
     {
@@ -730,7 +732,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function subdomainDelete($serviceName, $entityID)
     {
@@ -761,7 +763,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function redirectList($serviceName, array $args = [])
     {
@@ -787,7 +789,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function redirectGetInfo($serviceName, $entityID)
     {
@@ -818,7 +820,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function redirectCreate($serviceName, array $args = [])
     {
@@ -849,7 +851,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function redirectUpdate($serviceName, $entityID, array $args = [])
     {
@@ -876,7 +878,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function redirectDelete($serviceName, $entityID)
     {
@@ -907,7 +909,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function mailList($serviceName, array $args = [])
     {
@@ -933,7 +935,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function mailGetInfo($serviceName, $entityID)
     {
@@ -963,7 +965,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function mailCreate($serviceName, array $args = [])
     {
@@ -992,7 +994,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function mailUpdate($serviceName, $entityID, array $args = [])
     {
@@ -1018,7 +1020,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function mailDelete($serviceName, $entityID)
     {
@@ -1049,7 +1051,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function mailAliasList($serviceName, array $args = [])
     {
@@ -1075,7 +1077,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function mailAliasGetInfo($serviceName, $entityID)
     {
@@ -1105,7 +1107,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function mailAliasCreate($serviceName, array $args = [])
     {
@@ -1134,7 +1136,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function mailAliasUpdate($serviceName, $entityID, array $args = [])
     {
@@ -1160,7 +1162,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function mailAliasDelete($serviceName, $entityID)
     {
@@ -1193,7 +1195,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function dnsList( $serviceName, array $args = [])
     {
@@ -1221,7 +1223,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function dnsGetInfo($serviceName, $entityID)
     {
@@ -1254,7 +1256,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$args				Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function dnsCreate( $serviceName, array $args = [])
     {
@@ -1288,7 +1290,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function dnsUpdate($serviceName, $entityID, array $args = [])
     {
@@ -1316,7 +1318,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function dnsDelete($serviceName, $entityID)
     {
@@ -1341,7 +1343,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param	string		$serviceName		Name of the service
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function dnsRestore($serviceName)
     {
@@ -1371,7 +1373,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param	string		$serviceName		Name of the service
      * @param	array		$dnsZoneData		Multidimensional associative array containing DNS data
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function dnsSetZone($serviceName, array $dnsZoneData = [])
     {
@@ -1396,7 +1398,7 @@ class Service extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param	string		$serviceName		Name of the service
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function dnsDeleteAll($serviceName)
     {

@@ -62,10 +62,10 @@ abstract class OutputFilter
     public static function getOutputFilters()
     {
         return [
-            static::TYPE_JSON => \Dondominio\API\OutputFilters\OutputFilterJSON::class,
-            static::TYPE_XML => \Dondominio\API\OutputFilters\OutputFilterXML::class,
-            static::TYPE_TXT => \Dondominio\API\OutputFilters\OutputFilterTXT::class,
-            static::TYPE_ARRAY => \Dondominio\API\OutputFilters\OutputFilterArray::class
+            static::TYPE_JSON => OutputFilterJSON::class,
+            static::TYPE_XML => OutputFilterXML::class,
+            static::TYPE_TXT => OutputFilterTXT::class,
+            static::TYPE_ARRAY => OutputFilterArray::class
         ];
     }
 }

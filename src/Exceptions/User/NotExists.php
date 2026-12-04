@@ -8,4 +8,6 @@
 
 namespace Dondominio\API\Exceptions\User;
 
-class NotExists extends \Dondominio\API\Exceptions\Error {}
+use Dondominio\API\Exceptions\Error;
+
+class NotExists extends Error {}

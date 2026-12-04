@@ -8,4 +8,4 @@
 
 namespace Dondominio\API\Exceptions\Domain;
 
-class TransferNotAllowed extends \Dondominio\API\Exceptions\Domain\Error {}
+class TransferNotAllowed extends Error {}

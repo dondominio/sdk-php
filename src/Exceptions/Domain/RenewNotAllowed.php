@@ -8,4 +8,4 @@
 
 namespace Dondominio\API\Exceptions\Domain;
 
-class RenewNotAllowed extends \Dondominio\API\Exceptions\Domain\Error {}
+class RenewNotAllowed extends Error {}

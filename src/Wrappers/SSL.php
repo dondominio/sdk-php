@@ -10,7 +10,9 @@
 
 namespace Dondominio\API\Wrappers;
 
-class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
+use Dondominio\API\Response\Response;
+
+class SSL extends AbstractWrapper
 {
 
     /**
@@ -21,7 +23,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $csrData CSR data (including ---BEGIN--- and ---END---)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function csrDecode($csrData)
     {
@@ -49,13 +51,13 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * ! stateOrProvinceName	string  The province where your company is located.
      * ! localityName		    string  The town where your company is located.
      * ! emailAddress		    string  The email account used to contact your company.
-     * 
+     *
      * @link https://dondominio.dev/es/api/docs/api/#csr-create-ssl-csrcreate
      * @link http://en.wikipedia.org/wiki/Certificate_signing_request
      *
      * @param array $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function csrCreate(array $args)
     {
@@ -82,12 +84,12 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * - multidomain	    bool 		Allow multidomains
      * - validationType	    string		Validation Type. Accepted values: dv => Domain Validation, ov = > Org. Validation, ev => Ext. Validation
      * - trial			    bool		Is trial product
-     * 
+     *
      * @link https://dondominio.dev/es/api/docs/api/#ssl-product-list-ssl-productlist
      *
      * @param array $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function productList(array $args = [])
     {
@@ -110,7 +112,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param int $productID Product ID
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function productGetInfo($productID)
     {
@@ -133,12 +135,12 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * - status			    string		Certificate status. Accepted values: 'process', 'valid', 'expired', 'renew', 'reissue', 'cancel'
      * - renewable			bool		If the certificate is renewable
      * - commonName			bool		Certificate commonName
-     * 
+     *
      * @link https://dondominio.dev/es/api/docs/api/#ssl-list-ssl-list
      *
      * @param array $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function list(array $args = [])
     {
@@ -156,7 +158,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
 
     /**
      * Get certificate info
-     * 
+     *
      *  ! = required
      * - infoType		    string		Type of information to get. Accepted values: 'status', 'ssldata', 'validationStatus', 'pfx', 'der', 'p7b', 'zip', 'pem'
      * - pfxpass		    string		Optional password for generate PFX/PKCS#12 (infoType = 'pfx')
@@ -166,7 +168,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param int $certificateID Certificate ID
      * @param array $args Associative array of parameters
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function getInfo($certificateID, array $args = [])
     {
@@ -183,7 +185,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
 
     /**
      * Create Cerfificate
-     * 
+     *
      *  ! = required
      * ! csrData		            string		CSR data (including -----BEGIN CERTIFICATE REQUEST----- and -----END CERTIFICATE REQUEST-----)
      * - keyData		            string		Private key of CSR data (including -----BEGIN PRIVATE KEY----- and -----END PRIVATE KEY-----)
@@ -200,7 +202,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param int $productID Product ID
      * @param array $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function create($productID, array $args = [])
     {
@@ -223,7 +225,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string    $commonName CommonName of the Certificate
      * @param array     $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function getValidationEmails($commonName, array $args = [])
     {
@@ -249,7 +251,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param array $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function changeValidationMethod(array $args = [])
     {
@@ -283,7 +285,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param int $certificateID Certificate ID
      * @param array $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function renew($certificateID, array $args = [])
     {
@@ -303,7 +305,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param int $certificateID Certificate ID
      * @param string $commonName CommonName to resend the validation mail for
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function resendValidationMail($certificateID, $commonName)
     {
@@ -326,7 +328,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param int $certificateID Certificate ID
      * @param array $args
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function reissue($certificateID, array $args)
     {
@@ -346,7 +348,7 @@ class SSL extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param int $certificateID Certificate ID
      * @param string $extraSAN Extra SAN to add to the certificate
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function multiDomainAddSan($certificateID, $extraSAN)
     {

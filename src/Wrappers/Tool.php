@@ -10,14 +10,16 @@
  
 namespace Dondominio\API\Wrappers;
 
-class Tool extends \Dondominio\API\Wrappers\AbstractWrapper
+use Dondominio\API\Response\Response;
+
+class Tool extends AbstractWrapper
 {
     /**
      * Tests the connectivity to the API.
      *
      * @link https://dondominio.dev/es/api/docs/api/#hello-tool-hello
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function hello()
     {
@@ -32,7 +34,7 @@ class Tool extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $query String to be converted
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function idnConverter($query)
     {
@@ -62,7 +64,7 @@ class Tool extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param	array		$args		Associative array of parameters (see table)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function domainSuggests(array $args = [])
     {
@@ -84,7 +86,7 @@ class Tool extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $tableType Table to get
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function getTable($tableType)
     {
@@ -110,7 +112,7 @@ class Tool extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param string $csrData CSR data (including ---BEGIN--- and ---END---)
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function csrDecode($csrData)
     {
@@ -131,7 +133,7 @@ class Tool extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param array $args Associative array of parameters
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function dig(array $args = [])
     {
@@ -156,7 +158,7 @@ class Tool extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $domain Domain to be checked
      * @param array $args Associative array of parameters
      *
-     * @return	\Dondominio\API\Response\Response
+     * @return	Response
      */
     protected function zonecheck($domain, array $args = [])
     {

@@ -8,4 +8,4 @@
 
 namespace Dondominio\API\Exceptions\Account;
 
-class InvalidPass extends \Dondominio\API\Exceptions\Account\Error {}
+class InvalidPass extends Error {}

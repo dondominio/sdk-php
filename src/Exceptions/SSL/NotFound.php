@@ -8,4 +8,4 @@
 
 namespace Dondominio\API\Exceptions\SSL;
 
-class NotFound extends \Dondominio\API\Exceptions\SSL\Error {}
+class NotFound extends Error {}

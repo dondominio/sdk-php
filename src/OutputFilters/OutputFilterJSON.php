@@ -8,9 +8,9 @@
 
 namespace Dondominio\API\OutputFilters;
 
-class OutputFilterJSON extends \Dondominio\API\OutputFilters\OutputFilter
+class OutputFilterJSON extends OutputFilter
     implements
-        \Dondominio\API\OutputFilters\OutputFilterInterface
+        OutputFilterInterface
 {
     protected $options = [
         'pretty' => false

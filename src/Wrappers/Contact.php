@@ -10,7 +10,9 @@
 
 namespace Dondominio\API\Wrappers;
 
-class Contact extends \Dondominio\API\Wrappers\AbstractWrapper
+use Dondominio\API\Response\Response;
+
+class Contact extends AbstractWrapper
 {	
     /**
      * Rewriting the proxy method for specific needs.
@@ -18,7 +20,7 @@ class Contact extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $method Method name
      * @param array $args Array of arguments passed to the method
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     public function proxy($method, array $args = [])
     {
@@ -45,7 +47,7 @@ class Contact extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @param array $args Associative array of parameters
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function getList(array $args = [])
     {
@@ -71,7 +73,7 @@ class Contact extends \Dondominio\API\Wrappers\AbstractWrapper
      * @param string $contactID Contact's ID code
      * @param string $infoType Type of information to get.
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function getInfo($contactID, $infoType = 'data')
     {
@@ -90,7 +92,7 @@ class Contact extends \Dondominio\API\Wrappers\AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#resend-verification-mail-contact-resendverificationmail
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function resendVerificationMail($contactId)
     {
@@ -119,10 +121,10 @@ class Contact extends \Dondominio\API\Wrappers\AbstractWrapper
      * ! State  		string		State/Province
      * ! Country    	string		Country code (https://dondominio.dev/es/api/docs/country-codes/)
      * - OrgName    	string		Organization or company name
-     * 
+     *
      * @link https://dondominio.dev/es/api/docs/api/#create-contact-create
      *
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function create(array $args)
     {

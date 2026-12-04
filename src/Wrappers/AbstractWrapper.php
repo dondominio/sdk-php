@@ -12,15 +12,18 @@
 
 namespace Dondominio\API\Wrappers;
 
+use Dondominio\API\API;
+use Dondominio\API\Response\Response;
+
 abstract class AbstractWrapper
 {
     protected $master;
 
     /**
      * Get the DonDominio client instance to use only one http client.
-     * @param \Dondominio\API\API $master DonDominio client instance
+     * @param API $master DonDominio client instance
      */
-    public function __construct(\Dondominio\API\API $master)
+    public function __construct(API $master)
     {
         $this->master = $master;
     }
@@ -29,7 +32,7 @@ abstract class AbstractWrapper
      * Proxy a request to a method in this class and return its result.
      * @param string $method Requested method
      * @param array $args Arguments passed to the method
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     public function proxy($method, array $args = [])
     {
@@ -45,11 +48,11 @@ abstract class AbstractWrapper
     /**
      * Output the response in the appropriate format.
      * @param string $response Response in JSON format
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function output($response)
     {
-        return new \Dondominio\API\Response\Response(
+        return new Response(
             $response,
             $this->master->getOption('response')
         );
@@ -81,7 +84,7 @@ abstract class AbstractWrapper
      * @param string $url URL to be called
      * @param array $params Parameters to be passed to the call
      * @param array $map Map of validations to perform against the parameters
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     protected function execute($url, array $params = [], array $map = [])
     {

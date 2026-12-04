@@ -8,9 +8,9 @@
 
 namespace Dondominio\API\OutputFilters;
 
-class OutputFilterTXT extends \Dondominio\API\OutputFilters\OutputFilter
+class OutputFilterTXT extends OutputFilter
     implements
-        \Dondominio\API\OutputFilters\OutputFilterInterface
+        OutputFilterInterface
 {
     protected $options = [
         'indentation' => ' '

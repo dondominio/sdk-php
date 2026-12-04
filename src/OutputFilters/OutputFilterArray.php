@@ -8,9 +8,9 @@
 
 namespace Dondominio\API\OutputFilters;
 
-class OutputFilterArray extends \Dondominio\API\OutputFilters\OutputFilter
+class OutputFilterArray extends OutputFilter
     implements
-        \Dondominio\API\OutputFilters\OutputFilterInterface
+        OutputFilterInterface
 {
     protected $options = [];
 

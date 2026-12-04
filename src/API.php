@@ -8,6 +8,17 @@
 
 namespace Dondominio\API;
 
+use Dondominio\API\Exceptions\Error;
+use Dondominio\API\Wrappers\Account;
+use Dondominio\API\Wrappers\Contact;
+use Dondominio\API\Wrappers\Domain;
+use Dondominio\API\Wrappers\Tool;
+use Dondominio\API\Wrappers\Service;
+use Dondominio\API\Wrappers\SSL;
+use Dondominio\API\Wrappers\User;
+use Dondominio\API\Client\Client;
+use Dondominio\API\Response\Response;
+
 class API
 {
     /**
@@ -56,7 +67,7 @@ class API
     /**
      * Initializing the client.
      * @param array $options Array containing options for the client
-     * @throws \Dondominio\API\Exceptions\Error if no user or password is present
+     * @throws Error if no user or password is present
      */
     public function __construct(array $options = [])
     {
@@ -65,17 +76,17 @@ class API
 
         //Checking that we have an username & a password
         if (empty($this->options['apiuser']) || empty($this->options['apipasswd'])) {
-            throw new \Dondominio\API\Exceptions\Error('You must provide an user and a password for the API');
+            throw new Error('You must provide an user and a password for the API');
         }
 
         //Modules
-        $this->account = new \Dondominio\API\Wrappers\Account($this);
-        $this->contact = new \Dondominio\API\Wrappers\Contact($this);
-        $this->domain = new \Dondominio\API\Wrappers\Domain($this);
-        $this->tool = new \Dondominio\API\Wrappers\Tool($this);
-        $this->service = new \Dondominio\API\Wrappers\Service($this);
-        $this->ssl = new \Dondominio\API\Wrappers\SSL($this);
-        $this->user = new \Dondominio\API\Wrappers\User($this);
+        $this->account = new Account($this);
+        $this->contact = new Contact($this);
+        $this->domain = new Domain($this);
+        $this->tool = new Tool($this);
+        $this->service = new Service($this);
+        $this->ssl = new SSL($this);
+        $this->user = new User($this);
     }
 
     public function close()
@@ -114,7 +125,7 @@ class API
     public function getClient()
     {
         if (is_null($this->client)) {
-            $this->client = new \Dondominio\API\Client\Client([
+            $this->client = new Client([
                 'endpoint' => $this->options['endpoint'],
                 'port' => $this->options['port'],
                 'timeout' => $this->options['timeout'],
@@ -135,7 +146,7 @@ class API
      * Automatically call a method inside a module wrapper from within the client.
      * @param string $method Method called
      * @param array $args Arguments passed to the method
-     * @return \Dondominio\API\Response\Response
+     * @return Response
      */
     public function __call($method, array $args = [])
     {

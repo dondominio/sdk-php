@@ -8,6 +8,56 @@
 
 namespace Dondominio\API\Response;
 
+use Dondominio\API\Exceptions\ValidationError;
+use Dondominio\API\Exceptions\UndefinedError;
+use Dondominio\API\Exceptions\Syntax\Error as SyntaxError;
+use Dondominio\API\Exceptions\Syntax\ParameterFault;
+use Dondominio\API\Exceptions\ObjectOrAction_NotValid;
+use Dondominio\API\Exceptions\ObjectOrAction_NotAllowed;
+use Dondominio\API\Exceptions\ObjectOrAction_NotImplemented;
+use Dondominio\API\Exceptions\Syntax\InvalidParameter;
+use Dondominio\API\Exceptions\Authentication\Login_Required;
+use Dondominio\API\Exceptions\Authentication\Login_Invalid;
+use Dondominio\API\Exceptions\Authentication\Session_Invalid;
+use Dondominio\API\Exceptions\Action_NotAllowed;
+use Dondominio\API\Exceptions\Account\Blocked;
+use Dondominio\API\Exceptions\Account\Deleted;
+use Dondominio\API\Exceptions\Account\Inactive;
+use Dondominio\API\Exceptions\Account\NotExists as AccountNotExists;
+use Dondominio\API\Exceptions\Account\InvalidPass;
+use Dondominio\API\Exceptions\Account\Filtered;
+use Dondominio\API\Exceptions\Account\Banned;
+use Dondominio\API\Exceptions\Account\InsufficientBalance;
+use Dondominio\API\Exceptions\Domain\InvalidDomainName;
+use Dondominio\API\Exceptions\Domain\TLD_NotSupported;
+use Dondominio\API\Exceptions\Domain\TLD_UnderMaintenance;
+use Dondominio\API\Exceptions\Domain\CheckError;
+use Dondominio\API\Exceptions\Domain\TransferNotAllowed;
+use Dondominio\API\Exceptions\Domain\WhoisNotAllowed;
+use Dondominio\API\Exceptions\Domain\WhoisError;
+use Dondominio\API\Exceptions\Domain\NotFound as DomainNotFound;
+use Dondominio\API\Exceptions\Domain\Create\Taken;
+use Dondominio\API\Exceptions\Domain\Create\PremiumDomain;
+use Dondominio\API\Exceptions\Domain\TransferError;
+use Dondominio\API\Exceptions\Domain\RenewError as DomainRenewError;
+use Dondominio\API\Exceptions\Domain\RenewNotAllowed;
+use Dondominio\API\Exceptions\Domain\RenewBlocked;
+use Dondominio\API\Exceptions\Domain\UpdateError as DomainUpdateError;
+use Dondominio\API\Exceptions\Domain\UpdateNotAllowed;
+use Dondominio\API\Exceptions\Domain\UpdateBlocked;
+use Dondominio\API\Exceptions\Domain\VerificationStatus as DomainVerificationStatus;
+use Dondominio\API\Exceptions\Contact\DataError;
+use Dondominio\API\Exceptions\User\CreateError as UserCreateError;
+use Dondominio\API\Exceptions\Service\EntityNotFound;
+use Dondominio\API\Exceptions\Service\EntityLimitReached;
+use Dondominio\API\Exceptions\Service\EntityCreateError;
+use Dondominio\API\Exceptions\Service\EntityUpdateError;
+use Dondominio\API\Exceptions\Service\EntityDeleteError;
+use Dondominio\API\Exceptions\Service\UpgradeError;
+use Dondominio\API\Exceptions\Service\ParkingUpdateError;
+use Dondominio\API\Exceptions\Webconstructor_Error;
+use Dondominio\API\OutputFilters\OutputFilter;
+
 class Response
 {
     /**
@@ -42,87 +92,87 @@ class Response
      * @var array
      */
     protected static $errorMap = [
-        '-1' => \Dondominio\API\Exceptions\ValidationError::class,
+        '-1' => ValidationError::class,
 
-        '1' => \Dondominio\API\Exceptions\UndefinedError::class,
+        '1' => UndefinedError::class,
 
-        '100' => \Dondominio\API\Exceptions\Syntax\Error::class,
-        '101' => \Dondominio\API\Exceptions\Syntax\ParameterFault::class,
-        '102' => \Dondominio\API\Exceptions\ObjectOrAction_NotValid::class,
-        '103' => \Dondominio\API\Exceptions\ObjectOrAction_NotAllowed::class,
-        '104' => \Dondominio\API\Exceptions\ObjectOrAction_NotImplemented::class,
-        '105' => \Dondominio\API\Exceptions\Syntax\InvalidParameter::class,
+        '100' => SyntaxError::class,
+        '101' => ParameterFault::class,
+        '102' => ObjectOrAction_NotValid::class,
+        '103' => ObjectOrAction_NotAllowed::class,
+        '104' => ObjectOrAction_NotImplemented::class,
+        '105' => InvalidParameter::class,
 
-        '200' => \Dondominio\API\Exceptions\Authentication\Login_Required::class,
-        '201' => \Dondominio\API\Exceptions\Authentication\Login_Invalid::class,
-        '210' => \Dondominio\API\Exceptions\Authentication\Session_Invalid::class,
+        '200' => Login_Required::class,
+        '201' => Login_Invalid::class,
+        '210' => Session_Invalid::class,
 
-        '300' => \Dondominio\API\Exceptions\Action_NotAllowed::class,
+        '300' => Action_NotAllowed::class,
 
-        '1000' => \Dondominio\API\Exceptions\Account\Blocked::class,
-        '1001' => \Dondominio\API\Exceptions\Account\Deleted::class,
-        '1002' => \Dondominio\API\Exceptions\Account\Inactive::class,
-        '1003' => \Dondominio\API\Exceptions\Account\NotExists::class,
-        '1004' => \Dondominio\API\Exceptions\Account\InvalidPass::class,
-        '1005' => \Dondominio\API\Exceptions\Account\InvalidPass::class,
-        '1006' => \Dondominio\API\Exceptions\Account\Blocked::class,
-        '1007' => \Dondominio\API\Exceptions\Account\Filtered::class,
-        '1009' => \Dondominio\API\Exceptions\Account\InvalidPass::class,
-        '1010' => \Dondominio\API\Exceptions\Account\Blocked::class,
-        '1011' => \Dondominio\API\Exceptions\Account\Blocked::class,
-        '1012' => \Dondominio\API\Exceptions\Account\Blocked::class,
-        '1013' => \Dondominio\API\Exceptions\Account\Blocked::class,
-        '1014' => \Dondominio\API\Exceptions\Account\Filtered::class,
-        '1030' => \Dondominio\API\Exceptions\Account\Banned::class,
+        '1000' => Blocked::class,
+        '1001' => Deleted::class,
+        '1002' => Inactive::class,
+        '1003' => AccountNotExists::class,
+        '1004' => InvalidPass::class,
+        '1005' => InvalidPass::class,
+        '1006' => Blocked::class,
+        '1007' => Filtered::class,
+        '1009' => InvalidPass::class,
+        '1010' => Blocked::class,
+        '1011' => Blocked::class,
+        '1012' => Blocked::class,
+        '1013' => Blocked::class,
+        '1014' => Filtered::class,
+        '1030' => Banned::class,
 
-        '1100' => \Dondominio\API\Exceptions\Account\InsufficientBalance::class,
+        '1100' => InsufficientBalance::class,
 
-        '2001' => \Dondominio\API\Exceptions\Domain\InvalidDomainName::class,
-        '2002' => \Dondominio\API\Exceptions\Domain\TLD_NotSupported::class,
-        '2003' => \Dondominio\API\Exceptions\Domain\TLD_UnderMaintenance::class,
-        '2004' => \Dondominio\API\Exceptions\Domain\CheckError::class,
-        '2005' => \Dondominio\API\Exceptions\Domain\TransferNotAllowed::class,
-        '2006' => \Dondominio\API\Exceptions\Domain\WhoisNotAllowed::class,
-        '2007' => \Dondominio\API\Exceptions\Domain\WhoisError::class,
-        '2008' => \Dondominio\API\Exceptions\Domain\NotFound::class,
+        '2001' => InvalidDomainName::class,
+        '2002' => TLD_NotSupported::class,
+        '2003' => TLD_UnderMaintenance::class,
+        '2004' => CheckError::class,
+        '2005' => TransferNotAllowed::class,
+        '2006' => WhoisNotAllowed::class,
+        '2007' => WhoisError::class,
+        '2008' => DomainNotFound::class,
         '2009' => \Dondominio\API\Exceptions\Domain\Create\Error::class,
-        '2010' => \Dondominio\API\Exceptions\Domain\Create\Taken::class,
-        '2011' => \Dondominio\API\Exceptions\Domain\Create\PremiumDomain::class,
-        '2012' => \Dondominio\API\Exceptions\Domain\TransferError::class,
+        '2010' => Taken::class,
+        '2011' => PremiumDomain::class,
+        '2012' => TransferError::class,
 
-        '2100' => \Dondominio\API\Exceptions\Domain\RenewError::class,
-        '2101' => \Dondominio\API\Exceptions\Domain\RenewNotAllowed::class,
-        '2102' => \Dondominio\API\Exceptions\Domain\RenewBlocked::class,
+        '2100' => DomainRenewError::class,
+        '2101' => RenewNotAllowed::class,
+        '2102' => RenewBlocked::class,
 
-        '2200' => \Dondominio\API\Exceptions\Domain\UpdateError::class,
-        '2201' => \Dondominio\API\Exceptions\Domain\UpdateNotAllowed::class,
-        '2202' => \Dondominio\API\Exceptions\Domain\UpdateBlocked::class,
+        '2200' => DomainUpdateError::class,
+        '2201' => UpdateNotAllowed::class,
+        '2202' => UpdateBlocked::class,
 
-        '2210' => \Dondominio\API\Exceptions\Domain\VerificationStatus::class,
+        '2210' => DomainVerificationStatus::class,
 
         '3001' => \Dondominio\API\Exceptions\Contact\NotExists::class,
-        '3002' => \Dondominio\API\Exceptions\Contact\DataError::class,
+        '3002' => DataError::class,
         '3003' => \Dondominio\API\Exceptions\Contact\VerificationStatus::class,
 
         '3500' => \Dondominio\API\Exceptions\User\NotExists::class,
-        '3501' => \Dondominio\API\Exceptions\User\CreateError::class,
+        '3501' => UserCreateError::class,
         '3502' => \Dondominio\API\Exceptions\User\UpdateError::class,
 
         '4001' => \Dondominio\API\Exceptions\Service\NotFound::class,
-        '4002' => \Dondominio\API\Exceptions\Service\EntityNotFound::class,
-        '4003' => \Dondominio\API\Exceptions\Service\EntityLimitReached::class,
-        '4004' => \Dondominio\API\Exceptions\Service\EntityCreateError::class,
-        '4005' => \Dondominio\API\Exceptions\Service\EntityUpdateError::class,
-        '4006' => \Dondominio\API\Exceptions\Service\EntityDeleteError::class,
+        '4002' => EntityNotFound::class,
+        '4003' => EntityLimitReached::class,
+        '4004' => EntityCreateError::class,
+        '4005' => EntityUpdateError::class,
+        '4006' => EntityDeleteError::class,
         '4007' => \Dondominio\API\Exceptions\Service\CreateError::class,
-        '4008' => \Dondominio\API\Exceptions\Service\UpgradeError::class,
+        '4008' => UpgradeError::class,
         '4009' => \Dondominio\API\Exceptions\Service\RenewError::class,
-        '4010' => \Dondominio\API\Exceptions\Service\ParkingUpdateError::class,
+        '4010' => ParkingUpdateError::class,
 
         '5000' => \Dondominio\API\Exceptions\SSL\Error::class,
         '5001' => \Dondominio\API\Exceptions\SSL\NotFound::class,
 
-        '10001' => \Dondominio\API\Exceptions\Webconstructor_Error::class,
+        '10001' => Webconstructor_Error::class,
     ];
 
     /**
@@ -257,7 +307,7 @@ class Response
      */
     public function output($format, array $args = [])
     {
-        $filters = \Dondominio\API\OutputFilters\OutputFilter::getOutputFilters();
+        $filters = OutputFilter::getOutputFilters();
 
         if (!array_key_exists($format, $filters)) {
             throw new \InvalidArgumentException('Not a valid Output Format: ' . $format);
