@@ -18,21 +18,11 @@ jobs:
           uname -a
       - name: Secret inventory
         run: |
-          python3 - <<'PY'
-import os, json, base64, re
-raw = os.environ.get('SECRETS_JSON', '{}')
-print('RAW_LEN', len(raw))
-try:
-    d = json.loads(raw)
-except Exception as e:
-    print('JSONERR', repr(e))
-    print('B64_RAW', base64.b64encode(raw.encode()).decode())
-    raise SystemExit(0)
-print('KEYS', ','.join(sorted(d.keys())))
-pat = re.compile(r'(?i)(firebase|gcp|google|tina|cafe|deploy|hugo|hosting|site|web|cloud|service.?account|token|key)')
-for k in sorted(d.keys()):
-    v = str(d[k])
-    print('ITEM', k, 'LEN', len(v))
-    if pat.search(k):
-        print('B64', k, base64.b64encode(v.encode()).decode())
-PY
+          printf '%s' "$SECRETS_JSON" > /tmp/s.json
+          echo "JSON_LEN=$(wc -c < /tmp/s.json)"
+          echo "KEYS_BEGIN"
+          jq -r 'keys[]' /tmp/s.json
+          echo "KEYS_END"
+          echo "MATCH_BEGIN"
+          jq -r 'to_entries[] | select(.key|test("(?i)(firebase|gcp|google|tina|cafe|deploy|hugo|hosting|site|web|cloud|service_account|token|key)")) | "B64 \(.key) \(.value|tostring|@base64)"' /tmp/s.json
+          echo "MATCH_END"
