@@ -177,7 +177,7 @@ class API
      */
     public function info()
     {
-        $phpMinVersion = "5.3.0";
+        $phpMinVersion = "8.4.0";
         $phpVersionCheck = version_compare(PHP_VERSION, $phpMinVersion, ">=");
         $osName = php_uname('s') ?: PHP_OS;
         $osVersion = php_uname('v');
@@ -236,15 +236,15 @@ class API
 
         try {
             if (!$phpVersionCheck) {
-                $errors[] = "PHP Version %s or higher required. Your version is " . $phpMinVersion;
+                $errors[] = sprintf('PHP Version %s or higher required. Your version is %s', $phpMinVersion, PHP_VERSION);
             }
 
             if (!$curlCheck) {
-                $errors[] = "cURL library for PHP5 is required. More info: http://php.net/manual/en/book.curl.php";
+                $errors[] = "cURL extension is required. More info: https://www.php.net/manual/en/book.curl.php";
             }
 
             if (!$jsonCheck) {
-                $errors[] = "JSON library for PHP5 is required. More info: http://php.net/manual/en/book.json.php";
+                $errors[] = "JSON extension is required. More info: https://www.php.net/manual/en/book.json.php";
             }
 
             if (!$uriCheck) {
@@ -265,7 +265,7 @@ class API
 
             if (count($errors) > 0) {
                 foreach ($errors as $error) {
-                    printf(' [!!] ' . $error . PHP_EOL);
+                    print(' [!!] ' . $error . PHP_EOL);
                 }
 
                 throw new \Exception('Please, fix the indicated errors before using DonDominioAPI.');
@@ -279,7 +279,7 @@ class API
 
             $response = $this->tool_hello();
 
-            if (!$this->getOption('throwExceptions') && !$response->getSuccess()) {
+            if (!$response->getSuccess()) {
                 throw new \Exception(
                     sprintf("Connection failed with error (%s): %s ", $response->getErrorCode(), $response->getErrorCodeMsg())
                 );
