@@ -17,8 +17,8 @@ class OutputFilterArray extends \Dondominio\API\OutputFilters\OutputFilter
     /**
      * Render a provided resultset inside an Array.
      * This filter effectively does nothing : )
-     * @param array $result Array containing the response returned by the API
-     * @return array Array containing the response returned by the API
+     * @param array|null $result Array containing the response returned by the API
+     * @return array|null Array containing the response returned by the API
      */
     public function render($result)
     {

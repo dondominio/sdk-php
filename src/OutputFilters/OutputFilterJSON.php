@@ -18,8 +18,8 @@ class OutputFilterJSON extends \Dondominio\API\OutputFilters\OutputFilter
 
     /**
      * Render a provided resultset in JSON.
-     * @param array $result Array containing the response returned by the API
-     * @return string JSON string
+     * @param array|null $result Array containing the response returned by the API
+     * @return string|false JSON string, or false if $result is not an array
      */
     public function render($result)
     {

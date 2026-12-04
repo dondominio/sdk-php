@@ -17,7 +17,9 @@ class OutputFilterTXT extends \Dondominio\API\OutputFilters\OutputFilter
     ];
 
     /**
-     * Every output filter must implement the "render" method to work.
+     * Render a provided resultset as indented plain text.
+     * @param array|null $result Array containing the response returned by the API
+     * @return string|false Plain text, or false if $result is not an array
      */
     public function render($result)
     {

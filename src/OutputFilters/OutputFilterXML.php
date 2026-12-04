@@ -18,8 +18,8 @@ class OutputFilterXML extends \Dondominio\API\OutputFilters\OutputFilter
 
     /**
      * Render a provided resultset in XML.
-     * @param array $result Array containing the response returned by the API
-     * @return string Valid XML string
+     * @param array|null $result Array containing the response returned by the API
+     * @return string|false Valid XML string, or false if $result is not an array
      */
     public function render($result)
     {

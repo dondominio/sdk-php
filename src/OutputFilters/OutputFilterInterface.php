@@ -12,8 +12,8 @@ interface OutputFilterInterface
 {
     /**
      * Output the provided information in the corresponding format.
-     * @param array $result Array containing the information returned by the API
-     * @return Equivalent version in the corresponding format of the provided information
+     * @param array|null $result Array containing the information returned by the API
+     * @return mixed Equivalent version in the corresponding format of the provided information
      */
     public function render($result);
 }
