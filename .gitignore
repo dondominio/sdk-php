@@ -2,3 +2,4 @@
 /vendor
 /AGENTS.md
 /docker-compose.yml
+/.cache/
