@@ -4,15 +4,18 @@
  * Dondominio\API autoloader
  */
 
-spl_autoload_register(function($class) {
-    $prefix = 'Dondominio\API';
+spl_autoload_register(function ($class) {
+    $prefix = 'Dondominio\\API\\';
     $prefixLength = strlen($prefix);
-    $basePath = __DIR__;
-    if (0 === strncmp($prefix, $class, $prefixLength)) {
-        $file = str_replace('\\', DIRECTORY_SEPARATOR, substr($class, $prefixLength));
-        $file = realpath($basePath . (empty($file) ? '' : DIRECTORY_SEPARATOR) . $file . '.php');
-        if( @file_exists($file)) {
-            require_once($file);
-        }
+
+    if (strncmp($prefix, $class, $prefixLength) !== 0) {
+        return;
+    }
+
+    $relativeClass = substr($class, $prefixLength);
+    $file = __DIR__ . DIRECTORY_SEPARATOR . str_replace('\\', DIRECTORY_SEPARATOR, $relativeClass) . '.php';
+
+    if (is_file($file)) {
+        require_once $file;
     }
 });
