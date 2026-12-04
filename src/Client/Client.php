@@ -49,14 +49,12 @@ class Client implements Client_Interface
     public function __construct(array $options = [])
     {
         //Merging default & defined options
-        if (is_array($options)) {
-            $this->options = array_merge($this->options, $options);
-        }
+        $this->options = array_merge($this->options, $options);
 
         $this->userAgent['OperatingSystem'] = php_uname('s');
         $this->userAgent['OperatingSystemVersion'] = php_uname('r');
 
-        $composerFile = @file_get_contents(implode(DIRECTORY_SEPARATOR, [dirname(dirname(__FILE__)), 'version.json']));
+        $composerFile = @file_get_contents(implode(DIRECTORY_SEPARATOR, [dirname(__FILE__, 2), 'version.json']));
         $composer = @json_decode($composerFile, true);
         $this->userAgent['ClientVersion'] = (is_array($composer) && array_key_exists('version', $composer)) ? $composer['version'] : '';
 
@@ -103,7 +101,6 @@ class Client implements Client_Interface
 
         $response = curl_exec($ch);
 
-        $info = curl_getinfo($ch);
         $curl_errno = curl_errno($ch);
         $curl_error = curl_error($ch);
 

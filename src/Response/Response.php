@@ -339,7 +339,7 @@ class Response
             throw new \Dondominio\API\Exceptions\Error('Got an unexpected error: ' . @json_encode($result));
         }
 
-        $class = (isset(self::$errorMap[$result['errorCode']])) ? self::$errorMap[$result['errorCode']] : '\Dondominio\API\Exceptions\Error';
+        $class = self::$errorMap[$result['errorCode']] ?? \Dondominio\API\Exceptions\Error::class;
         $messages = !empty($result['messages']) ? $result['messages'] : ($result['errorCodeMsg'] ?? '');
 
         return new $class($messages, $result['errorCode']);

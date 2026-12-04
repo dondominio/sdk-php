@@ -106,7 +106,7 @@ abstract class AbstractWrapper
             $version = explode('.', $output->getVersion());
 
             if ($this->master->api_version_minor < $version[1] && $this->master->api_version_major == $version[0]) {
-                trigger_error('This client is not up to date. It\'s recommended to update it to match the API version being used.', E_USER_WARNING);
+                trigger_error("This client is not up to date. It's recommended to update it to match the API version being used.", E_USER_WARNING);
             }
 
             if ($this->master->api_version_major < $version[0]) {
@@ -127,7 +127,7 @@ abstract class AbstractWrapper
     {
         $errors = [];
 
-        foreach ($map as $key => $parameter) {
+        foreach ($map as $parameter) {
             $hasNotParam = !array_key_exists($parameter['name'], $params) || (!is_bool($params[$parameter['name']]) && empty($params[$parameter['name']]));
             if ($parameter['required'] && $hasNotParam){
                 if (array_key_exists('bypass', $parameter)) {
@@ -274,20 +274,20 @@ abstract class AbstractWrapper
         }
 
         $double_punctuation = (
-            strpos($cname, '..') !== false
-            || strpos($cname, '-.') !== false
-            || strpos($cname, '.-') !== false
+            str_contains($cname, '..')
+            || str_contains($cname, '-.')
+            || str_contains($cname, '.-')
         );
 
         if ($double_punctuation) {
             return false;
         }
 
-        if (strpos($cname, '.') !== false && strpos($cname, '.') == 0) {
+        if (str_starts_with($cname, '.')) {
             return false;
         }
 
-        if (strpos($cname, '-') !== false && strpos($cname, '-') == 0) {
+        if (str_starts_with($cname, '-')) {
             return false;
         }
 
@@ -323,7 +323,7 @@ abstract class AbstractWrapper
 
         foreach ($args as $section => $argument) {
             //We only parse arrays inside the array that match one of the four contact types
-            if (is_array($argument) && in_array($section, ['owner', 'admin', 'billing', 'tech'])) {
+            if (is_array($argument) && in_array($section, ['owner', 'admin', 'billing', 'tech'], true)) {
                 foreach ($argument as $key => $value) {
                     //Automagically add the 'Contact' word to the key
                     $_params[$section . 'Contact' . ucfirst($key)] = $value;

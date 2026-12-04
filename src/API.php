@@ -124,20 +124,18 @@ class API
 
     public function getClient()
     {
-        if (is_null($this->client)) {
-            $this->client = new Client([
-                'endpoint' => $this->options['endpoint'],
-                'port' => $this->options['port'],
-                'timeout' => $this->options['timeout'],
-                'debug' => $this->options['debug'],
-                'debugOutput' => $this->options['debugOutput'],
-                'verifySSL' => $this->options['verifySSL'],
-                'format' => 'json',
-                'pretty' => false,
-                'userAgent' => $this->options['userAgent'],
-                'throwExceptions' => $this->options['response']['throwExceptions']
-            ]);
-        }
+        $this->client ??= new Client([
+            'endpoint' => $this->options['endpoint'],
+            'port' => $this->options['port'],
+            'timeout' => $this->options['timeout'],
+            'debug' => $this->options['debug'],
+            'debugOutput' => $this->options['debugOutput'],
+            'verifySSL' => $this->options['verifySSL'],
+            'format' => 'json',
+            'pretty' => false,
+            'userAgent' => $this->options['userAgent'],
+            'throwExceptions' => $this->options['response']['throwExceptions']
+        ]);
 
         return $this->client;
     }
@@ -154,7 +152,7 @@ class API
             throw new \BadMethodCallException('Invalid call: ' . $method);
         }
 
-        list($class, $method) = explode('_', $method);
+        [$class, $method] = explode('_', $method);
 
         if (!property_exists($this, $class)) {
             throw new \BadMethodCallException('Undefined module: ' . $class);
@@ -172,7 +170,7 @@ class API
     public function call($url, array $args = [])
     {
         if (!extension_loaded('curl')) {
-            die("cURL library no available. Use \"info\" for more information.");
+            die('cURL library no available. Use "info" for more information.');
         }
 
         $params = array_merge([
@@ -305,9 +303,9 @@ class API
             printf(" API Version:\t\t\t%s" . PHP_EOL, $response->get('version'));
 
             print(PHP_EOL);
-        } catch (\Throwable $e) {
+        } catch (\Throwable $throwable) {
             print(PHP_EOL);
-            print(' [ERROR] ' . $e->getMessage() . PHP_EOL);
+            print(' [ERROR] ' . $throwable->getMessage() . PHP_EOL);
             print(PHP_EOL);
         }
     }

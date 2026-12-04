@@ -12,6 +12,7 @@ use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPromotedPropertyRector;
 use Rector\DeadCode\Rector\Stmt\RemoveNextSameValueConditionRector;
 use Rector\Php53\Rector\Ternary\TernaryToElvisRector;
 use Rector\Php70\Rector\FuncCall\RandomFunctionRector;
+use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 
 return RectorConfig::configure()
     ->withImportNames(importShortClasses: false)
@@ -50,5 +51,7 @@ return RectorConfig::configure()
         TernaryToElvisRector::class, // no permitido php php-cs-fixer
         RandomFunctionRector::class, // lo modifica el php-cs-fixer
         NegatedAndsToPositiveOrsRector::class, // dificultat en según que expresiones if negate
+
+        ClassPropertyAssignToConstructorPromotionRector::class, // renombra el parámetro público $response de Response::__construct
     ])
 ;
