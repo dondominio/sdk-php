@@ -139,14 +139,14 @@ class API
      */
     public function __call($method, array $args = [])
     {
-        if (strpos($method, '_' ) === false) {
-            trigger_error('Invalid call: ' . $method, E_USER_ERROR);
+        if (!str_contains($method, '_')) {
+            throw new \BadMethodCallException('Invalid call: ' . $method);
         }
 
         list($class, $method) = explode('_', $method);
 
         if (!property_exists($this, $class)) {
-            trigger_error('Undefined module: ' . $class, E_USER_ERROR);
+            throw new \BadMethodCallException('Undefined module: ' . $class);
         }
 
         return $this->$class->proxy($method, $args);

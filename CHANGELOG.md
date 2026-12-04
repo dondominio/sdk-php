@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking change**: PHP 8.4 or higher is now required.
 - Declare required PHP extensions in `composer.json`: `ext-curl`, `ext-filter`, `ext-json`.
 - Suggest `ext-simplexml` and `ext-dom` for XML output (`OutputFilterXML`).
+- Calling an undefined module or method through `API` (e.g. `$api->foo_bar()`) now
+  throws `\BadMethodCallException` instead of triggering a fatal `E_USER_ERROR`
+  (deprecated in PHP 8.4).
 
 ## [2.0.13] - 2025-01-13
 ### Fixed

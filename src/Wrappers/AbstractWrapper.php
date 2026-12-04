@@ -33,15 +33,10 @@ abstract class AbstractWrapper
      */
     public function proxy($method, array $args = [])
     {
-        $class_name = __CLASS__;
-
-        if (strpos('_', __CLASS__)) {
-            $class_array = explode('_', __CLASS__);
-            $class_name = $class_array[1];
-        }
-
         if (!method_exists($this, $method)) {
-            trigger_error('Method ' . $method . ' not found in ' . $class_name, E_USER_ERROR);
+            throw new \BadMethodCallException(
+                sprintf('Method %s not found in %s', $method, static::class)
+            );
         }
 
         return call_user_func_array([$this, $method], $args);
