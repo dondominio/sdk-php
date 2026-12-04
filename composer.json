@@ -26,5 +26,16 @@
         "psr-4": {
             "Dondominio\\API\\": "./src/"
         }
+    },
+    "config": {
+        "platform": {
+            "php": "8.4.0"
+        }
+    },
+    "scripts": {
+        "phpstan": "phpstan analyse"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.4"
     }
 }
