@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Response::output()` now throws `\InvalidArgumentException` for an unknown format
   instead of triggering a fatal `E_USER_ERROR`.
 
+### Removed
+- Removed the `public/` web demo.
+
 ## [2.0.13] - 2025-01-13
 ### Fixed
 - Remove Contact OrgType.
