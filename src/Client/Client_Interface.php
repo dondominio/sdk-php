@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * Interface for DonDominio API clients.
  * @package DonDominioPHP
  * @subpackage Client
  */
-
 namespace Dondominio\API\Client;
 
 interface Client_Interface

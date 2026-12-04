@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * JSON output filter for DonDominio API responses.
  * @package DonDominioPHP
  * @subpackage OutputFilters
  */
-
 namespace Dondominio\API\OutputFilters;
 
 class OutputFilterJSON extends OutputFilter

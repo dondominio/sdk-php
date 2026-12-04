@@ -1,9 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * Dondominio\API autoloader
  */
-
 spl_autoload_register(function ($class) {
     $prefix = 'Dondominio\\API\\';
     $prefixLength = strlen($prefix);

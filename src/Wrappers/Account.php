@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * Wrapper for the DonDominio Account API module.
  * Please read the online documentation for more information before using the module.
@@ -7,7 +9,6 @@
  * @package DonDominioPHP
  * @subpackage Wrappers
  */
-
 namespace Dondominio\API\Wrappers;
 
 use Dondominio\API\Response\Response;

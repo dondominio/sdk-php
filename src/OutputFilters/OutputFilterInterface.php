@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * Interface for output filters.
  * @package DonDominioPHP
  * @subpackage OutputFilters
  */
-
 namespace Dondominio\API\OutputFilters;
 
 interface OutputFilterInterface
