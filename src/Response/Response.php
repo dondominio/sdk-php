@@ -223,11 +223,12 @@ class Response
      */
     public function get($key)
     {
-        if (array_key_exists($key, $this->response['responseData'])) {
+        if (is_array($this->response['responseData'])
+            && array_key_exists($key, $this->response['responseData'])) {
             return $this->response['responseData'][$key];
-        } else {
-            return false;
         }
+
+        return false;
     }
 
     /**
@@ -258,19 +259,19 @@ class Response
         $filters = \Dondominio\API\OutputFilters\OutputFilter::getOutputFilters();
 
         if (!array_key_exists($format, $filters)) {
-            trigger_error('Not a valid Output Format: ' . $format, E_USER_ERROR);
+            throw new \InvalidArgumentException('Not a valid Output Format: ' . $format);
         }
 
         $class = $filters[$format];
 
         if (!class_exists($class)) {
-            trigger_error('Not a valid Output Class: ' . $class, E_USER_ERROR);
+            throw new \LogicException('Not a valid Output Class: ' . $class);
         }
 
         $outputFilter = new $class($args);
 
         if (!method_exists($outputFilter, 'render')) {
-                trigger_error('Method render not found in output filter ' . $class, E_USER_ERROR);
+            throw new \LogicException('Method render not found in output filter ' . $class);
         }
 
         return $outputFilter->render($this->response['responseData']);
@@ -288,6 +289,8 @@ class Response
         }
 
         $class = (isset(self::$errorMap[$result['errorCode']])) ? self::$errorMap[$result['errorCode']] : '\Dondominio\API\Exceptions\Error';
-        return new $class($result['messages'], $result['errorCode']);
+        $messages = !empty($result['messages']) ? $result['messages'] : ($result['errorCodeMsg'] ?? '');
+
+        return new $class($messages, $result['errorCode']);
     }
 }

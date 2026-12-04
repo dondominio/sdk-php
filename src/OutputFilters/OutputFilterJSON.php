@@ -27,7 +27,7 @@ class OutputFilterJSON extends \Dondominio\API\OutputFilters\OutputFilter
             return false;
         }
 
-        $json_options = null;
+        $json_options = 0;
 
         if ($this->options['pretty']) {
             $json_options = JSON_PRETTY_PRINT;
