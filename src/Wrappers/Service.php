@@ -25,7 +25,7 @@ class Service extends AbstractWrapper
      * Rewriting the proxy method for specific needs.
      *
      * @param	string		$method				Method name
-     * @param	array		$args				Array of arguments passed to the method
+     * @param	list<mixed>		$args				Array of arguments passed to the method
      *
      * @return	Response
      */
@@ -52,7 +52,7 @@ class Service extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#list-service-list
      *
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -83,7 +83,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#get-info-service-getinfo
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -112,7 +112,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#create-service-create
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -141,7 +141,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#renew-service-renew
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -169,7 +169,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#upgrade-service-upgrade
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of arguments (see table)
+     * @param	array<string, mixed>		$args				Associative array of arguments (see table)
      *
      * @return	Response
      */
@@ -198,7 +198,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#update-service-update
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -248,7 +248,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#parking-update-service-parkingupdate
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -277,7 +277,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#webconstructor-login-service-webconstructorlogin
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -308,7 +308,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#ftp-list-service-ftplist
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -366,7 +366,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#ftp-create-service-ftpcreate
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return Response
      */
@@ -400,7 +400,7 @@ class Service extends AbstractWrapper
      *
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return Response
      */
@@ -458,7 +458,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#database-list-service-ddbblist
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -514,7 +514,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#database-create-service-ddbbcreate
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -545,6 +545,7 @@ class Service extends AbstractWrapper
      *
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -603,7 +604,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#subdomain-list-service-subdomainlist
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -663,7 +664,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#subdomain-create-service-subdomaincreate
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -701,6 +702,7 @@ class Service extends AbstractWrapper
      *
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -761,7 +763,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#redirect-list-service-redirectlist
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -818,7 +820,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#redirect-create-service-redirectcreate
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -850,6 +852,7 @@ class Service extends AbstractWrapper
      *
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -907,7 +910,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#mail-list-service-maillist
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -963,7 +966,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#mail-create-service-mailcreate
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -993,6 +996,7 @@ class Service extends AbstractWrapper
      *
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -1049,7 +1053,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#mail-alias-list-service-mailaliaslist
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -1105,7 +1109,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#mail-alias-create-service-mailaliascreate
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -1135,6 +1139,7 @@ class Service extends AbstractWrapper
      *
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -1193,7 +1198,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#dns-zone-list-service-dnslist
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -1254,7 +1259,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#dns-zone-create-service-dnscreate
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$args				Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -1289,6 +1294,7 @@ class Service extends AbstractWrapper
      *
      * @param	string		$serviceName		Name of the service
      * @param	string		$entityID			Entity identifier
+     * @param	array<string, mixed>		$args				Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -1371,7 +1377,7 @@ class Service extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#dns-zone-set-service-dnssetzone
      *
      * @param	string		$serviceName		Name of the service
-     * @param	array		$dnsZoneData		Multidimensional associative array containing DNS data
+     * @param	list<array<string, mixed>>		$dnsZoneData		Multidimensional associative array containing DNS data
      *
      * @return	Response
      */
