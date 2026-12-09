@@ -22,7 +22,7 @@ try {
         'apipasswd' => YOUR_API_PASSWORD
     ]);
 
-    $info = $dondominio->info();
+    $dondominio->info();
 } catch (\Dondominio\API\Exceptions\Error $e) {
     print(PHP_EOL);
     print(" Error initializing SDK: " . $e->getMessage());
