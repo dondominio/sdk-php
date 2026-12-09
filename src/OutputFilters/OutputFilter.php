@@ -48,9 +48,9 @@ abstract class OutputFilter
     /**
      * Set an option.
      * @param string $key Option name
-     * @param string $value Option value
+     * @param mixed $value Option value
      */
-    public function setOption($key, $value)
+    public function setOption($key, $value): void
     {
         $this->options[$key] = $value;
     }

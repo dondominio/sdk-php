@@ -19,7 +19,7 @@ class Client implements Client_Interface
      */
     protected $ch;
 
-    protected $userAgent = [
+    protected array $userAgent = [
         'ClientPlatform' => 'PHP',
         'ClientVersion' => '',
         'PHPVersion' => PHP_VERSION,
@@ -161,7 +161,7 @@ class Client implements Client_Interface
     /**
      * Initialize the cURL client.
      */
-    protected function init()
+    protected function init(): void
     {
         if (!extension_loaded('curl')) {
             throw new \Exception('Curl Extension not found.');
@@ -201,7 +201,7 @@ class Client implements Client_Interface
      *
      * @param string $message Message to be logged
      */
-    protected function log($message)
+    protected function log($message): void
     {
         if ($this->options['debug']) {
             $output = $this->options['debugOutput'] ?: 'php://stdout';

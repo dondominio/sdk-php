@@ -47,7 +47,7 @@ class OutputFilterXML extends OutputFilter
      * @param \SimpleXMLElement $object XML object that will receive the data
      * @param array $data Array containing data to be converted
      */
-    protected function toXML(\SimpleXMLElement $object, array $data)
+    protected function toXML(\SimpleXMLElement $object, array $data): void
     {
         foreach ($data as $key => $value) {
             if (is_array($value)) {
