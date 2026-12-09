@@ -57,7 +57,7 @@ class Client implements Client_Interface
         $this->userAgent['OperatingSystemVersion'] = php_uname('r');
 
         $composerFile = @file_get_contents(implode(DIRECTORY_SEPARATOR, [dirname(__FILE__, 2), 'version.json']));
-        $composer = @json_decode($composerFile, true);
+        $composer = is_string($composerFile) ? json_decode($composerFile, true) : null;
         $this->userAgent['ClientVersion'] = (is_array($composer) && array_key_exists('version', $composer)) ? $composer['version'] : '';
 
         $this->userAgent = array_merge($this->userAgent, $options['userAgent'] ?? []);
@@ -95,9 +95,10 @@ class Client implements Client_Interface
         $this->log('Calling: ' . $this->options['endpoint'] . '/' . $url);
         $this->log('Parameters: ' . json_encode($params));
 
-        if ($this->options['debug']) {
-            //Saving cURL output to memory for later
-            $curl_buffer = fopen('php://memory', 'w+');
+        //Saving cURL output to memory for later
+        $curl_buffer = $this->options['debug'] ? fopen('php://memory', 'w+') : false;
+
+        if ($curl_buffer !== false) {
             curl_setopt($ch, CURLOPT_STDERR, $curl_buffer);
         }
 
@@ -108,7 +109,7 @@ class Client implements Client_Interface
 
         $time = microtime(true) - $start;
 
-        if ($this->options['debug']) {
+        if ($curl_buffer !== false) {
             //Reading cURL buffer contents
             rewind($curl_buffer);
             $this->log(stream_get_contents($curl_buffer));
@@ -177,7 +178,12 @@ class Client implements Client_Interface
 
         $this->ch = $ch;
 
-        curl_setopt($this->ch, CURLOPT_USERAGENT, $this->buildUserAgent());
+        $userAgent = $this->buildUserAgent();
+
+        if ($userAgent !== '') {
+            curl_setopt($this->ch, CURLOPT_USERAGENT, $userAgent);
+        }
+
         curl_setopt($this->ch, CURLOPT_POST, true);
         curl_setopt($this->ch, CURLOPT_HEADER, false);
         curl_setopt($this->ch, CURLOPT_RETURNTRANSFER, true);
