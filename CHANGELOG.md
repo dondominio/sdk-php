@@ -14,9 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (deprecated in PHP 8.4).
 - `Response::output()` now throws `\InvalidArgumentException` for an unknown format
   instead of triggering a fatal `E_USER_ERROR`.
-- **Breaking change**: Added native return types (`void`, `string`, `string|false`, `array`)
-  to public and protected methods of `API`, `Client` and the output filters. Subclasses
-  overriding these methods must declare compatible return types.
+- **Breaking change**: Added native types to public and protected members:
+  return types (`void`, `string`, `string|false`, `array`, `Client`, `Exceptions\Error`)
+  in `API`, `Client`, `Response`, `AbstractWrapper` and the output filters, and typed
+  properties in `API` (`$api_version_major`, `$api_version_minor`, `$client`, module
+  wrappers), `Client::$userAgent` and `AbstractWrapper::$master`. Subclasses overriding
+  or redeclaring these members must use compatible types.
 
 ### Removed
 - Removed the `public/` web demo.
