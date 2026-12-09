@@ -42,7 +42,7 @@ abstract class AbstractWrapper
             );
         }
 
-        return call_user_func_array([$this, $method], $args);
+        return $this->{$method}(...$args);
     }
 
     /**
@@ -76,7 +76,7 @@ abstract class AbstractWrapper
             'action' => '',
             'version' => '',
             'messages' => $messages
-        ]);
+        ], JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
     }
 
     /**
