@@ -12,7 +12,7 @@ class Error extends \Exception
 {
     /**
      * Handle arrays on $message.
-     * @param string|array $message Error message or array containing error messages
+     * @param string|array<string> $message Error message or array containing error messages
      * @param integer $code Error code
      * @param \Throwable|null $previous Previous exception, if applicable
      */

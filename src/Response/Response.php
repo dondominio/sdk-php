@@ -62,7 +62,7 @@ class Response
 {
     /**
      * Response in array format.
-     * @var array
+     * @var array<string, mixed>
      */
     protected $response = [
         'success' => null,
@@ -81,7 +81,7 @@ class Response
 
     /**
      * Options.
-     * @var array
+     * @var array<string, mixed>
      */
     protected $options = [
         'throwExceptions' => false
@@ -89,7 +89,7 @@ class Response
 
     /**
      * Exception mapping.
-     * @var array
+     * @var array<int, class-string<\Dondominio\API\Exceptions\Error>>
      */
     protected static $errorMap = [
         '-1' => ValidationError::class,
@@ -178,7 +178,7 @@ class Response
     /**
      * Take a response string in JSON format and an array of options to initialize the class.
      * @param string $response Response in JSON format
-     * @param array $options Options passed to the class
+     * @param array<string, mixed> $options Options passed to the class
      */
     public function __construct($response = null, array $options = [])
     {
@@ -259,7 +259,7 @@ class Response
 
     /**
      * Get all of the values in the "responseData" field in array format.
-     * @return array
+     * @return array<mixed>|null
      */
     public function getResponseData()
     {
@@ -292,7 +292,7 @@ class Response
 
     /**
      * Get the response in array format.
-     * @return array
+     * @return array<string, mixed>
      */
     public function getArray()
     {
@@ -302,7 +302,7 @@ class Response
     /**
      * Output the response in the specified format.
      * @param string $format Output format (JSON, XML, TXT, Array)
-     * @param array $args Optional arguments for the call
+     * @param array<string, mixed> $args Optional arguments for the call
      * @return mixed
      */
     public function output($format, array $args = [])
@@ -330,7 +330,7 @@ class Response
 
     /**
      * Build the appropriate exception for the error received.
-     * @param array $result Response from the API; an error response is expected
+     * @param array<string, mixed> $result Response from the API; an error response is expected
      * @throws \Dondominio\API\Exceptions\Error if the response has no error code
      */
     public function castError(array $result): \Dondominio\API\Exceptions\Error

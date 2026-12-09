@@ -31,7 +31,7 @@ abstract class AbstractWrapper
     /**
      * Proxy a request to a method in this class and return its result.
      * @param string $method Requested method
-     * @param array $args Arguments passed to the method
+     * @param list<mixed> $args Arguments passed to the method
      * @return Response
      */
     public function proxy($method, array $args = [])
@@ -64,7 +64,7 @@ abstract class AbstractWrapper
      * DonDominioResponse object.
      * @param string $errorCodeMsg Error message
      * @param integer $errorCode Optional error code
-     * @param array $messages Optional list of detailed error messages
+     * @param list<string> $messages Optional list of detailed error messages
      * @return string
      */
     protected function error($errorCodeMsg, $errorCode = -1, array $messages = [])
@@ -82,8 +82,8 @@ abstract class AbstractWrapper
     /**
      * Validate the parameters passed to a call and return the result from the API call.
      * @param string $url URL to be called
-     * @param array $params Parameters to be passed to the call
-     * @param array $map Map of validations to perform against the parameters
+     * @param array<string, mixed> $params Parameters to be passed to the call
+     * @param list<array<string, mixed>> $map Map of validations to perform against the parameters
      * @return Response
      */
     protected function execute($url, array $params = [], array $map = [])
@@ -119,9 +119,9 @@ abstract class AbstractWrapper
 
     /**
      * Validate parameters passed to a call and return an array of the errors found.
-     * @param array $params Parameters passed to the call
-     * @param array $map Map of validations to perform against the parameters
-     * @return array
+     * @param array<string, mixed> $params Parameters passed to the call
+     * @param list<array<string, mixed>> $map Map of validations to perform against the parameters
+     * @return list<string>
      */
     protected function validate(array $params = [], array $map = [])
     {
@@ -314,8 +314,8 @@ abstract class AbstractWrapper
      *				'ownerContactLastName' => 'Doe'
      *			]
      *
-     * @param array $args Associative array of arguments
-     * @return array Flattened array
+     * @param array<string, mixed> $args Associative array of arguments
+     * @return array<string, mixed> Flattened array
      */
     protected function flattenContacts(array $args = [])
     {
