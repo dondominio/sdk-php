@@ -279,7 +279,7 @@ class API
      * @param string $url API endpoint
      * @param array<string, mixed> $args Arguments passed to the call
      */
-    public function call($url, array $args = []): string|false
+    public function call($url, array $args = []): string
     {
         if (!extension_loaded('curl')) {
             die('cURL library no available. Use "info" for more information.');

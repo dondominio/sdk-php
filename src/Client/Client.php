@@ -71,9 +71,9 @@ class Client implements Client_Interface
      * @param array<string, mixed> $args Parameters to be submitted along the request
      * @throws HttpError on connection error
      * @throws Error on
-     * @return string|false JSON response, or false if the request failed
+     * @return string JSON response (a JSON error response if the request failed and exceptions are disabled)
      */
-    public function execute($url, array $args = []): string|false
+    public function execute($url, array $args = []): string
     {
         if ($this->ch === null) {
             $this->init();
@@ -120,7 +120,9 @@ class Client implements Client_Interface
         $this->log('Response: ' . $response);
 
         //Checking for errors in cURL
-        if ($curl_errno !== 0) {
+        if ($curl_errno !== 0 || !is_string($response)) {
+            $curl_error = $curl_error !== '' ? $curl_error : 'Empty response from cURL';
+
             if ($this->options['throwExceptions']) {
                 throw new HttpError('cURL error (' . $curl_errno . '): ' . $curl_error);
             }
@@ -130,7 +132,7 @@ class Client implements Client_Interface
                 'action' => rtrim($url, "/"),
                 'errorCode' => $curl_errno,
                 'errorCodeMsg' => $curl_error
-            ]);
+            ], JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
         }
 
         return $response;
