@@ -1383,9 +1383,11 @@ class Service extends AbstractWrapper
      */
     protected function dnsSetZone($serviceName, array $dnsZoneData = [])
     {
+        $dnsZoneJson = json_encode($dnsZoneData);
+
         $_params = [
             'serviceName' => $serviceName,
-            'dnsZoneData' => base64_encode( json_encode( $dnsZoneData ))
+            'dnsZoneData' => base64_encode($dnsZoneJson === false ? '' : $dnsZoneJson)
         ];
 
         $map = [
