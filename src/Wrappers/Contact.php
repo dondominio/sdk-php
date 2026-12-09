@@ -18,7 +18,7 @@ class Contact extends AbstractWrapper
      * Rewriting the proxy method for specific needs.
      *
      * @param string $method Method name
-     * @param array $args Array of arguments passed to the method
+     * @param list<mixed> $args Array of arguments passed to the method
      *
      * @return Response
      */
@@ -45,7 +45,7 @@ class Contact extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#list-contact-list
      *
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -125,6 +125,8 @@ class Contact extends AbstractWrapper
      * - OrgName    	string		Organization or company name
      *
      * @link https://dondominio.dev/es/api/docs/api/#create-contact-create
+     *
+     * @param array<string, mixed> $args
      *
      * @return Response
      */

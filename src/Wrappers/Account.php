@@ -39,6 +39,8 @@ class Account extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#zones-account-zones
      *
+     * @param array<string, mixed> $args
+     *
      * @return Response
      */
     protected function zones(array $args = [])

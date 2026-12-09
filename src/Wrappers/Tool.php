@@ -62,7 +62,7 @@ class Tool extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#domain-suggests-tool-domainsuggests
      *
-     * @param	array		$args		Associative array of parameters (see table)
+     * @param	array<string, mixed>		$args		Associative array of parameters (see table)
      *
      * @return	Response
      */
@@ -131,7 +131,7 @@ class Tool extends AbstractWrapper
      * ! type			list		One of: A, AAAA, ANY, CNAME, MX, NS, SOA, TXT or CAA
      * ! nameserver		IPv4		DNS server to use to test the domain
      *
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return	Response
      */
@@ -156,7 +156,7 @@ class Tool extends AbstractWrapper
      * ! nameservers	string	 	Comma-separated list of DNS servers (min 2, max 7).
      *
      * @param string $domain Domain to be checked
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return	Response
      */
