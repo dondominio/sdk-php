@@ -3,6 +3,3 @@ parameters:
     phpVersion: 80400
     paths:
         - src
-    ignoreErrors:
-        # array sin tipo de valor (array<string, mixed>…): casi todo son $args de los wrappers
-        - identifier: missingType.iterableValue
