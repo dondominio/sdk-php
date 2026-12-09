@@ -31,18 +31,18 @@ class OutputFilterTXT extends OutputFilter
     }
 
     /**
-     * This is a custom method created for this example.
+     * Recursively render an array as indented "key: value" lines.
+     * @param array $item Data to render
+     * @param int $indentation Current indentation level
      */
-    protected function toTXT($item, $indentation = 0): string {
+    protected function toTXT(array $item, int $indentation = 0): string {
         $txt = '';
 
-        if (is_array($item)) {
-            foreach ($item as $key => $value) {
-                if (is_array($value)) {
-                    $txt .= str_repeat($this->getOption('indentation'), $indentation) . "[$key]" . PHP_EOL . $this->toTXT($value, $indentation + 1);
-                } else {
-                    $txt .= str_repeat($this->getOption('indentation'), $indentation) . str_pad($key, 12) . ': ' . $value . PHP_EOL;
-                }
+        foreach ($item as $key => $value) {
+            if (is_array($value)) {
+                $txt .= str_repeat($this->getOption('indentation'), $indentation) . "[$key]" . PHP_EOL . $this->toTXT($value, $indentation + 1);
+            } else {
+                $txt .= str_repeat($this->getOption('indentation'), $indentation) . str_pad($key, 12) . ': ' . $value . PHP_EOL;
             }
         }
 

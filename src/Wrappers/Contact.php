@@ -92,6 +92,8 @@ class Contact extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#resend-verification-mail-contact-resendverificationmail
      *
+     * @param string $contactId Contact ID (e.g. ABC-12345)
+     *
      * @return Response
      */
     protected function resendVerificationMail($contactId)
