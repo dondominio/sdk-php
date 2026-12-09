@@ -17,7 +17,7 @@ use Dondominio\API\Response\Response;
 
 abstract class AbstractWrapper
 {
-    protected $master;
+    protected API $master;
 
     /**
      * Get the DonDominio client instance to use only one http client.

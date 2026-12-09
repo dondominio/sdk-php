@@ -199,7 +199,7 @@ class Response
      * Check for errors in the response, and throw appropriate exceptions.
      * @throws \Dondominio\API\Exceptions\Error on invalid responses and errors
      */
-    protected function readResponse()
+    protected function readResponse(): void
     {
         if ($this->options['throwExceptions']) {
             if (is_null($this->getSuccess())) {
@@ -329,11 +329,11 @@ class Response
     }
 
     /**
-     * Throw the appropriate exception for the error received.
+     * Build the appropriate exception for the error received.
      * @param array $result Response from the API; an error response is expected
-     * @throws \Dondominio\API\Exceptions\Error or the appropriate exception
+     * @throws \Dondominio\API\Exceptions\Error if the response has no error code
      */
-    public function castError(array $result)
+    public function castError(array $result): \Dondominio\API\Exceptions\Error
     {
         if (!$result['errorCode']) {
             throw new \Dondominio\API\Exceptions\Error('Got an unexpected error: ' . @json_encode($result));
