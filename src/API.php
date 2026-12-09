@@ -139,24 +139,22 @@ class API
     /**
      * Target API version of this library.
      * Use $options['versionCheck'] to disable version checking.
-     * @var string
      */
-    public $api_version_major = '1';
-    public $api_version_minor = '1';
+    public string $api_version_major = '1';
+    public string $api_version_minor = '1';
 
-    protected $client;
+    protected ?Client $client = null;
 
     /**
      * Wrappers for each module in the API.
-     * @var object
      */
-    protected $account;
-    protected $contact;
-    protected $domain;
-    protected $tool;
-    protected $service;
-    protected $ssl;
-    protected $user;
+    protected Account $account;
+    protected Contact $contact;
+    protected Domain $domain;
+    protected Tool $tool;
+    protected Service $service;
+    protected SSL $ssl;
+    protected User $user;
 
     /**
      * Array of options for the ch.
@@ -237,7 +235,7 @@ class API
         return $this->options[$key];
     }
 
-    public function getClient()
+    public function getClient(): Client
     {
         $this->client ??= new Client([
             'endpoint' => $this->options['endpoint'],
@@ -280,9 +278,8 @@ class API
      * Execute an API call through the client.
      * @param string $url API endpoint
      * @param array $args Arguments passed to the call
-     * @return array
      */
-    public function call($url, array $args = [])
+    public function call($url, array $args = []): string|false
     {
         if (!extension_loaded('curl')) {
             die('cURL library no available. Use "info" for more information.');
