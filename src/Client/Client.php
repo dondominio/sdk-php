@@ -19,6 +19,7 @@ class Client implements Client_Interface
      */
     protected $ch;
 
+    /** @var array<string, string> */
     protected array $userAgent = [
         'ClientPlatform' => 'PHP',
         'ClientVersion' => '',
@@ -29,7 +30,7 @@ class Client implements Client_Interface
 
     /**
      * Array of options for the client.
-     * @var array
+     * @var array<string, mixed>
      */
     protected $options = [
         'endpoint' => 'https://simple-api.dondominio.net',
@@ -45,6 +46,7 @@ class Client implements Client_Interface
 
     /**
      * Merge options passed and initialize the client.
+     * @param array<string, mixed> $options Client options
      */
     public function __construct(array $options = [])
     {
@@ -66,7 +68,7 @@ class Client implements Client_Interface
     /**
      * Call an API endpoint.
      * @param string $url URL to be requested
-     * @param array $args Parameters to be submitted along the request
+     * @param array<string, mixed> $args Parameters to be submitted along the request
      * @throws HttpError on connection error
      * @throws Error on
      * @return string|false JSON response, or false if the request failed

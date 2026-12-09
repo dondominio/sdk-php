@@ -158,7 +158,7 @@ class API
 
     /**
      * Array of options for the ch.
-     * @var array
+     * @var array<string, mixed>
      */
     protected $options = [
         'endpoint' => 'https://simple-api.dondominio.net',
@@ -179,7 +179,7 @@ class API
 
     /**
      * Initializing the client.
-     * @param array $options Array containing options for the client
+     * @param array<string, mixed> $options Array containing options for the client
      * @throws Error if no user or password is present
      */
     public function __construct(array $options = [])
@@ -256,7 +256,7 @@ class API
     /**
      * Automatically call a method inside a module wrapper from within the client.
      * @param string $method Method called
-     * @param array $args Arguments passed to the method
+     * @param list<mixed> $args Arguments passed to the method
      * @return Response
      */
     public function __call(string $method, array $args = [])
@@ -277,7 +277,7 @@ class API
     /**
      * Execute an API call through the client.
      * @param string $url API endpoint
-     * @param array $args Arguments passed to the call
+     * @param array<string, mixed> $args Arguments passed to the call
      */
     public function call($url, array $args = []): string|false
     {
