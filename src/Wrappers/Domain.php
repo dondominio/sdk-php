@@ -24,7 +24,7 @@ class Domain extends AbstractWrapper
     /**
      * Rewriting the proxy method for specific needs.
      * @param string $method Method name
-     * @param array $args Array of arguments passed to the method
+     * @param list<mixed> $args Array of arguments passed to the method
      *
      * @return Response
      */
@@ -94,7 +94,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#create-domain-create
      *
      * @param string $domain Domain name to register
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -191,7 +191,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#transfer-domain-transfer
      *
      * @param string $domain Domain name to transfer
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -281,7 +281,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#transfer-restart-domain-transferrestart
      *
      * @param string $domain Domain name to update
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -328,7 +328,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#update-domain-update
      *
      * @param string $domain Domain name to update
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -422,7 +422,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#update-nameservers-domain-updatenameservers
      *
      * @param string $domain Domain name or Domain ID to be modified
-     * @param array $nameservers Array containing the nameservers
+     * @param list<string> $nameservers Array containing the nameservers
      *
      * @return Response
      */
@@ -454,7 +454,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#update-contacts-domain-updatecontacts
      *
      * @param string $domain Domain name or Domain ID to be modified
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -542,7 +542,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#gluerecord-create-domain-gluerecordcreate
      *
      * @param string $domain Domain name or Domain ID to be modified
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -573,7 +573,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#gluerecord-update-domain-gluerecordupdate
      *
      * @param string $domain Domain name or Domain ID to be modified
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -602,7 +602,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#gluerecord-delete-domain-gluerecorddelete
      *
      * @param string $domain Domain name or Domain ID to be modified
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -635,7 +635,7 @@ class Domain extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#list-domain-list
      *
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -672,7 +672,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#get-info-domain-getinfo
      *
      * @param string $domain Domain name or Domain ID to get the information from
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -786,7 +786,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#dnssec-create-domain-dnsseccreate
      *
      * @param string $domain Domain name or Domain ID to which attach the DNSSEC entry
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -820,7 +820,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#dnssec-delete-domain-dnssecdelete
      *
      * @param string $domain Domain name or Domain ID containing the DNSSEC entry
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -852,7 +852,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#renew-domain-renew
      *
      * @param string $domain Domain name or Domain ID to renew
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -923,7 +923,7 @@ class Domain extends AbstractWrapper
      * @link https://dondominio.dev/es/api/docs/api/#get-history-domain-gethistory
      *
      * @param string $domain Domain name or Domain ID
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -950,7 +950,7 @@ class Domain extends AbstractWrapper
      *
      * @link https://dondominio.dev/es/api/docs/api/#list-deleted-domain-listdeleted
      *
-     * @param array $args Associative array of parameters
+     * @param array<string, mixed> $args Associative array of parameters
      *
      * @return Response
      */
@@ -980,6 +980,8 @@ class Domain extends AbstractWrapper
      * merged with more parameters.
      *
      * @param string $domain Domain name or Domain ID
+     *
+     * @return array<string, mixed>
      */
     protected function getDomainOrDomainID($domain): array
     {
