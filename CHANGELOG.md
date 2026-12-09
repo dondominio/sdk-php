@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   properties in `API` (`$api_version_major`, `$api_version_minor`, `$client`, module
   wrappers), `Client::$userAgent` and `AbstractWrapper::$master`. Subclasses overriding
   or redeclaring these members must use compatible types.
+- **Breaking change**: `API::setOption()`, `OutputFilter::setOption()` and
+  `Client::addUserAgent()` now require a `string` key/name; passing `null` or other
+  non-scalar values throws a `TypeError`.
 
 ### Removed
 - Removed the `public/` web demo.

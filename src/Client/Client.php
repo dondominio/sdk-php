@@ -141,7 +141,7 @@ class Client implements Client_Interface
      * @param string $value Name of the User Agent
      * @param string $version Version
      */
-    public function addUserAgent($value, $version): void
+    public function addUserAgent(string $value, $version): void
     {
         $this->userAgent[$value] = $version;
     }

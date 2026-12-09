@@ -215,7 +215,7 @@ class API
      * @param string $key Name of the option
      * @param mixed $value New value for the option
      */
-    public function setOption($key, $value): void
+    public function setOption(string $key, $value): void
     {
         $this->options[$key] = $value;
     }
