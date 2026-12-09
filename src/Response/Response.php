@@ -321,10 +321,6 @@ class Response
 
         $outputFilter = new $class($args);
 
-        if (!method_exists($outputFilter, 'render')) {
-            throw new \LogicException('Method render not found in output filter ' . $class);
-        }
-
         return $outputFilter->render($this->response['responseData']);
     }
 

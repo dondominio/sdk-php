@@ -18,13 +18,13 @@ abstract class OutputFilter
 
     /**
      * Options.
-     * @var array
+     * @var array<string, mixed>
      */
     protected $options = [];
 
     /**
      * Initialize the output filter.
-     * @param array $options Options
+     * @param array<string, mixed> $options Options
      */
     public function __construct(array $options = [])
     {
@@ -57,7 +57,7 @@ abstract class OutputFilter
 
     /**
      * Get a list of possible output filters
-     * @return array List of possible output filters
+     * @return array<string, class-string<OutputFilterInterface>> List of possible output filters
      */
     public static function getOutputFilters()
     {

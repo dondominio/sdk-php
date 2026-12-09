@@ -12,13 +12,14 @@ class OutputFilterTXT extends OutputFilter
     implements
         OutputFilterInterface
 {
+    /** @var array<string, mixed> */
     protected $options = [
         'indentation' => ' '
     ];
 
     /**
      * Render a provided resultset as indented plain text.
-     * @param array|null $result Array containing the response returned by the API
+     * @param array<mixed>|null $result Array containing the response returned by the API
      * @return string|false Plain text, or false if $result is not an array
      */
     public function render($result): string|false
@@ -32,7 +33,7 @@ class OutputFilterTXT extends OutputFilter
 
     /**
      * Recursively render an array as indented "key: value" lines.
-     * @param array $item Data to render
+     * @param array<mixed> $item Data to render
      * @param int $indentation Current indentation level
      */
     protected function toTXT(array $item, int $indentation = 0): string {
