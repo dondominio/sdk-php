@@ -81,6 +81,10 @@ class Client implements Client_Interface
 
         $ch = $this->ch;
 
+        if ($ch === null) {
+            throw new HttpError('Unable to initialize cURL');
+        }
+
         $extraOptions = [
             'output-format' => $this->options['format'],
             'output-pretty' => $this->options['pretty']

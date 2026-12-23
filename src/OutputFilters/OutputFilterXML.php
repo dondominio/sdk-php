@@ -37,6 +37,11 @@ class OutputFilterXML extends OutputFilter
         }
 
         $dom = dom_import_simplexml($xml)->ownerDocument;
+
+        if ($dom === null) {
+            return $xml->asXML();
+        }
+
         $dom->preserveWhiteSpace = true;
         $dom->formatOutput = true;
 
