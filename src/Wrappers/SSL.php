@@ -12,6 +12,9 @@ namespace Dondominio\API\Wrappers;
 
 use Dondominio\API\Response\Response;
 
+/**
+ * @phpstan-import-type ValidationRule from AbstractWrapper
+ */
 class SSL extends AbstractWrapper
 {
 
@@ -366,7 +369,7 @@ class SSL extends AbstractWrapper
     /**
      * Return a map to validate params for create and renew SSL Certificates
      *
-     * @return list<array<string, mixed>>
+     * @return list<ValidationRule>
      */
     protected function getCreateSSLMap(): array
     {

@@ -15,6 +15,17 @@ namespace Dondominio\API\Wrappers;
 use Dondominio\API\API;
 use Dondominio\API\Response\Response;
 
+/**
+ * @phpstan-type ValidationRule array{
+ *     name: string,
+ *     type: string,
+ *     required: bool,
+ *     list?: list<string>,
+ *     min?: int|float,
+ *     max?: int|float,
+ *     bypass?: string
+ * }
+ */
 abstract class AbstractWrapper
 {
     protected API $master;
@@ -52,10 +63,9 @@ abstract class AbstractWrapper
      */
     protected function output($response)
     {
-        return new Response(
-            $response,
-            $this->master->getOption('response')
-        );
+        $options = $this->master->getOption('response');
+
+        return new Response($response, is_array($options) ? $options : []);
     }
 
     /**
@@ -83,7 +93,7 @@ abstract class AbstractWrapper
      * Validate the parameters passed to a call and return the result from the API call.
      * @param string $url URL to be called
      * @param array<string, mixed> $params Parameters to be passed to the call
-     * @param list<array<string, mixed>> $map Map of validations to perform against the parameters
+     * @param list<ValidationRule> $map Map of validations to perform against the parameters
      * @return Response
      */
     protected function execute($url, array $params = [], array $map = [])
@@ -120,7 +130,7 @@ abstract class AbstractWrapper
     /**
      * Validate parameters passed to a call and return an array of the errors found.
      * @param array<string, mixed> $params Parameters passed to the call
-     * @param list<array<string, mixed>> $map Map of validations to perform against the parameters
+     * @param list<ValidationRule> $map Map of validations to perform against the parameters
      * @return list<string>
      */
     protected function validate(array $params = [], array $map = [])
@@ -143,16 +153,19 @@ abstract class AbstractWrapper
 
             if (array_key_exists($parameter['name'], $params)) {
                 $value = $params[$parameter['name']];
+                $string = is_scalar($value) ? (string) $value : '';
 
                 if (!is_null($value)) {
                     switch ($parameter['type']) {
                         case 'list':
-                            if (!in_array($value, $parameter['list'])) {
+                            $list = $parameter['list'] ?? [];
+
+                            if (!in_array($value, $list)) {
                                 $errors[] = sprintf(
                                     '"%s" is not a valid value for parameter "%s". Accepted values: "%s"',
-                                    $value,
+                                    is_scalar($value) ? $value : get_debug_type($value),
                                     $parameter['name'],
-                                    implode('", "', $parameter['list'])
+                                    implode('", "', $list)
                                 );
                             }
                             break;
@@ -206,7 +219,7 @@ abstract class AbstractWrapper
                             break;
 
                         case 'phone':
-                            if (!preg_match('/^\+(\d+)\.(\d+)$/i', $value)) {
+                            if (!preg_match('/^\+(\d+)\.(\d+)$/i', $string)) {
                                 $errors[] = sprintf('Parameter "%s" must be a valid phone number, in +DD.DDDDDDDD... format', $parameter['name']);
                             }
                             break;
@@ -218,25 +231,25 @@ abstract class AbstractWrapper
                             break;
 
                         case 'domain':
-                            if (!$this->cname(strtolower($value))) {
+                            if (!$this->cname(strtolower($string))) {
                                 $errors[] = sprintf('Parameter "%s" must be a valid domain name', $parameter['name']);
                             }
                             break;
 
                         case 'countryCode':
-                            if (!preg_match("/^([A-Z][A-Z])$/i", $value)) {
+                            if (!preg_match("/^([A-Z][A-Z])$/i", $string)) {
                                 $errors[] = sprintf('Parameter "%s" must be a valid country code', $parameter['name']);
                             }
                             break;
 
                         case 'contactID':
-                            if (!preg_match("/^([A-Z]+)(-)([0-9]+)$/i", $value)) {
+                            if (!preg_match("/^([A-Z]+)(-)([0-9]+)$/i", $string)) {
                                 $errors[] = sprintf('Parameter "%s" must be a valid Contact ID', $parameter['name']);
                             }
                             break;
 
                         case 'date':
-                            if (!preg_match("/^[0-9]{4}(-?)(0[1-9]|1[0-2])(-?)(0[1-9]|[1-2][0-9]|3[0-1])$/i", $value)) {
+                            if (!preg_match("/^[0-9]{4}(-?)(0[1-9]|1[0-2])(-?)(0[1-9]|[1-2][0-9]|3[0-1])$/i", $string)) {
                                 $errors[] = sprintf('Parameter "%s" must be a valid date, in YYYYMMDD or YYYY-MM-DD format', $parameter['name']);
                             }
                             break;
