@@ -18,6 +18,7 @@ use Dondominio\API\Wrappers\SSL;
 use Dondominio\API\Wrappers\User;
 use Dondominio\API\Client\Client;
 use Dondominio\API\Response\Response;
+use Dondominio\API\Support\TypedOptions;
 
 /**
  * @method Response account_info()
@@ -136,6 +137,8 @@ use Dondominio\API\Response\Response;
  */
 class API
 {
+    use TypedOptions;
+
     /**
      * Target API version of this library.
      * Use $options['versionCheck'] to disable version checking.
@@ -247,10 +250,20 @@ class API
             'format' => 'json',
             'pretty' => false,
             'userAgent' => $this->options['userAgent'],
-            'throwExceptions' => $this->options['response']['throwExceptions']
+            'throwExceptions' => $this->throwsExceptions()
         ]);
 
         return $this->client;
+    }
+
+    /**
+     * Whether the "response.throwExceptions" option is enabled.
+     */
+    private function throwsExceptions(): bool
+    {
+        $response = $this->options['response'] ?? null;
+
+        return is_array($response) && !empty($response['throwExceptions']);
     }
 
     /**
@@ -327,13 +340,13 @@ class API
         /*
          * Checking settings.
          */
-        $uri = $this->options['endpoint'];
+        $uri = $this->getStringOption('endpoint');
         $uriCheck = !empty($uri);
-        $port = $this->options['port'];
+        $port = $this->getIntOption('port');
         $portCheck = !empty($port);
-        $user = $this->options['apiuser'];
+        $user = $this->getStringOption('apiuser');
         $userCheck = !empty($user);
-        $pass = preg_replace("/[^.]/i", "*", trim( $this->options['apipasswd']));
+        $pass = preg_replace("/[^.]/i", "*", trim($this->getStringOption('apipasswd')));
         $passCheck = !empty($pass);
 
         print(" Settings" . PHP_EOL);
@@ -347,9 +360,9 @@ class API
         printf(" Check new releases:\t%s" . PHP_EOL, ($this->options['versionCheck'] ? 'Yes' : 'No'));
         printf(" Debug mode:\t\t\t%s" . PHP_EOL, ($this->options['debug'] ? 'Yes' : 'No'));
         printf(" Debug output:\t\t\t%s" . PHP_EOL, ($this->options['debugOutput'] ? 'Yes' : 'No'));
-        printf(" Request timeout:\t\t%d seconds" . PHP_EOL,	$this->options['timeout']);
+        printf(" Request timeout:\t\t%d seconds" . PHP_EOL,	$this->getIntOption('timeout'));
         printf(" Verify SSL certs:\t\t%s" . PHP_EOL, ($this->options['verifySSL'] ? 'Yes' : 'No'));
-        printf(" Throw exceptions:\t\t%s" . PHP_EOL, ($this->options['response']['throwExceptions'] ? 'Yes' : 'No'));
+        printf(" Throw exceptions:\t\t%s" . PHP_EOL, ($this->throwsExceptions() ? 'Yes' : 'No'));
 
         print(PHP_EOL);
 
@@ -410,9 +423,9 @@ class API
 
             print(PHP_EOL);
 
-            printf(" Local IP:\t\t\t%s" . PHP_EOL, $response->get('ip'));
-            printf(" Language:\t\t\t%s" . PHP_EOL, $response->get('lang'));
-            printf(" API Version:\t\t\t%s" . PHP_EOL, $response->get('version'));
+            printf(" Local IP:\t\t\t%s" . PHP_EOL, self::printable($response->get('ip')));
+            printf(" Language:\t\t\t%s" . PHP_EOL, self::printable($response->get('lang')));
+            printf(" API Version:\t\t\t%s" . PHP_EOL, self::printable($response->get('version')));
 
             print(PHP_EOL);
         } catch (\Throwable $throwable) {
@@ -420,5 +433,13 @@ class API
             print(' [ERROR] ' . $throwable->getMessage() . PHP_EOL);
             print(PHP_EOL);
         }
+    }
+
+    /**
+     * Convert a value to a string for printing; non-scalar values become an empty string.
+     */
+    private static function printable(mixed $value): string
+    {
+        return is_scalar($value) ? (string) $value : '';
     }
 }
