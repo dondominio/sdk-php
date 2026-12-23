@@ -218,7 +218,9 @@ class Response
      */
     public function getSuccess()
     {
-        return $this->response['success'];
+        $success = $this->response['success'];
+
+        return is_bool($success) ? $success : null;
     }
 
     /**
@@ -227,7 +229,9 @@ class Response
      */
     public function getErrorCode()
     {
-        return $this->response['errorCode'];
+        $errorCode = $this->response['errorCode'];
+
+        return is_int($errorCode) || is_string($errorCode) ? $errorCode : null;
     }
 
     /**
@@ -236,7 +240,9 @@ class Response
      */
     public function getErrorCodeMsg()
     {
-        return $this->response['errorCodeMsg'];
+        $errorCodeMsg = $this->response['errorCodeMsg'];
+
+        return is_string($errorCodeMsg) ? $errorCodeMsg : null;
     }
 
     /**
@@ -245,7 +251,9 @@ class Response
      */
     public function getAction()
     {
-        return $this->response['action'];
+        $action = $this->response['action'];
+
+        return is_string($action) ? $action : null;
     }
 
     /**
@@ -254,7 +262,9 @@ class Response
      */
     public function getVersion()
     {
-        return $this->response['version'];
+        $version = $this->response['version'];
+
+        return is_string($version) ? $version : null;
     }
 
     /**
@@ -263,7 +273,9 @@ class Response
      */
     public function getResponseData()
     {
-        return $this->response['responseData'];
+        $responseData = $this->response['responseData'];
+
+        return is_array($responseData) ? $responseData : null;
     }
 
     /**
@@ -321,7 +333,7 @@ class Response
 
         $outputFilter = new $class($args);
 
-        return $outputFilter->render($this->response['responseData']);
+        return $outputFilter->render($this->getResponseData());
     }
 
     /**
@@ -335,9 +347,15 @@ class Response
             throw new \Dondominio\API\Exceptions\Error('Got an unexpected error: ' . @json_encode($result));
         }
 
-        $class = self::$errorMap[$result['errorCode']] ?? \Dondominio\API\Exceptions\Error::class;
-        $messages = !empty($result['messages']) ? $result['messages'] : ($result['errorCodeMsg'] ?? '');
+        $code = is_numeric($result['errorCode']) ? (int) $result['errorCode'] : 0;
+        $class = self::$errorMap[$code] ?? \Dondominio\API\Exceptions\Error::class;
 
-        return new $class($messages, $result['errorCode']);
+        $messages = is_array($result['messages'] ?? null) ? array_filter($result['messages'], is_string(...)) : [];
+
+        if ($messages === []) {
+            $messages = is_string($result['errorCodeMsg'] ?? null) ? $result['errorCodeMsg'] : '';
+        }
+
+        return new $class($messages, $code);
     }
 }
