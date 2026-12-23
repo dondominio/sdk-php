@@ -66,10 +66,10 @@ abstract class OutputFilter
     public static function getOutputFilters()
     {
         return [
-            static::TYPE_JSON => OutputFilterJSON::class,
-            static::TYPE_XML => OutputFilterXML::class,
-            static::TYPE_TXT => OutputFilterTXT::class,
-            static::TYPE_ARRAY => OutputFilterArray::class
+            self::TYPE_JSON => OutputFilterJSON::class,
+            self::TYPE_XML => OutputFilterXML::class,
+            self::TYPE_TXT => OutputFilterTXT::class,
+            self::TYPE_ARRAY => OutputFilterArray::class
         ];
     }
 }

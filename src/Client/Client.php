@@ -61,7 +61,8 @@ class Client implements Client_Interface
 
         $composerFile = @file_get_contents(implode(DIRECTORY_SEPARATOR, [dirname(__FILE__, 2), 'version.json']));
         $composer = is_string($composerFile) ? json_decode($composerFile, true) : null;
-        $this->userAgent['ClientVersion'] = (is_array($composer) && array_key_exists('version', $composer)) ? $composer['version'] : '';
+        $version = is_array($composer) ? ($composer['version'] ?? null) : null;
+        $this->userAgent['ClientVersion'] = is_string($version) ? $version : '';
 
         $userAgent = $options['userAgent'] ?? [];
 

@@ -187,7 +187,10 @@ class Response
         $responseJson = @json_decode($this->rawResponse, true);
 
         if (is_array($responseJson)) {
-            $this->response = array_merge($this->response, $responseJson);
+            $this->response = array_merge(
+                $this->response,
+                array_filter($responseJson, is_string(...), ARRAY_FILTER_USE_KEY)
+            );
         }
 
         $this->options = array_merge($this->options, $options);
