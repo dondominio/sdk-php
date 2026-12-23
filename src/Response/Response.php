@@ -177,12 +177,12 @@ class Response
 
     /**
      * Take a response string in JSON format and an array of options to initialize the class.
-     * @param string $response Response in JSON format
+     * @param string|null $response Response in JSON format
      * @param array<string, mixed> $options Options passed to the class
      */
     public function __construct($response = null, array $options = [])
     {
-        $this->rawResponse = $response;
+        $this->rawResponse = $response ?? '';
 
         $responseJson = @json_decode($this->rawResponse, true);
 

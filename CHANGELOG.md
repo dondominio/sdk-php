@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Breaking change**: `API::setOption()`, `OutputFilter::setOption()` and
   `Client::addUserAgent()` now require a `string` key/name; passing `null` or other
   non-scalar values throws a `TypeError`.
+- `Response` built without a response now stores an empty string as raw response:
+  `getRawResponse()` returns `''` instead of `null`, and `null` is no longer passed
+  to `json_decode()` (deprecated since PHP 8.1).
 
 ### Removed
 - Removed the `public/` web demo.
