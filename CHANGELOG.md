@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Response` built without a response now stores an empty string as raw response:
   `getRawResponse()` returns `''` instead of `null`, and `null` is no longer passed
   to `json_decode()` (deprecated since PHP 8.1).
+- `Client` now checks the type of its options: `endpoint` and `debugOutput` must be
+  strings or numbers, and `port` and `timeout` integers or numeric strings; otherwise
+  an `\InvalidArgumentException` is thrown. `userAgent` entries without a string name
+  or with a non-scalar value are ignored.
 
 ### Removed
 - Removed the `public/` web demo.

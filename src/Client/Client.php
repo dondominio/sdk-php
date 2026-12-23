@@ -10,9 +10,12 @@ namespace Dondominio\API\Client;
 
 use Dondominio\API\Exceptions\HttpError;
 use Dondominio\API\Exceptions\Error;
+use Dondominio\API\Support\TypedOptions;
 
 class Client implements Client_Interface
 {
+    use TypedOptions;
+
     /**
      * cURL instance used by the client.
      * @var \CurlHandle|null
@@ -60,7 +63,15 @@ class Client implements Client_Interface
         $composer = is_string($composerFile) ? json_decode($composerFile, true) : null;
         $this->userAgent['ClientVersion'] = (is_array($composer) && array_key_exists('version', $composer)) ? $composer['version'] : '';
 
-        $this->userAgent = array_merge($this->userAgent, $options['userAgent'] ?? []);
+        $userAgent = $options['userAgent'] ?? [];
+
+        if (is_array($userAgent)) {
+            foreach ($userAgent as $name => $version) {
+                if (is_string($name) && is_scalar($version)) {
+                    $this->userAgent[$name] = (string) $version;
+                }
+            }
+        }
 
         $this->init();
     }
@@ -91,12 +102,14 @@ class Client implements Client_Interface
         ];
         $params = array_merge($extraOptions, $args);
 
-        curl_setopt($ch, CURLOPT_URL, trim($this->options['endpoint']) . '/' . trim($url));
+        $endpoint = $this->getStringOption('endpoint');
+
+        curl_setopt($ch, CURLOPT_URL, trim($endpoint) . '/' . trim($url));
         curl_setopt($ch, CURLOPT_POSTFIELDS, $params);
 
         $start = microtime(true);
 
-        $this->log('Calling: ' . $this->options['endpoint'] . '/' . $url);
+        $this->log('Calling: ' . $endpoint . '/' . $url);
         $this->log('Parameters: ' . json_encode($params));
 
         //Saving cURL output to memory for later
@@ -200,9 +213,9 @@ class Client implements Client_Interface
         }
 
         curl_setopt($this->ch, CURLOPT_CONNECTTIMEOUT, 30);
-        curl_setopt($this->ch, CURLOPT_PORT, $this->options['port']);
-        curl_setopt($this->ch, CURLOPT_TIMEOUT, $this->options['timeout']);
-        curl_setopt($this->ch, CURLOPT_VERBOSE, $this->options['debug']);
+        curl_setopt($this->ch, CURLOPT_PORT, $this->getIntOption('port'));
+        curl_setopt($this->ch, CURLOPT_TIMEOUT, $this->getIntOption('timeout'));
+        curl_setopt($this->ch, CURLOPT_VERBOSE, $this->getBoolOption('debug'));
     }
 
     /**
@@ -218,7 +231,7 @@ class Client implements Client_Interface
     protected function log($message): void
     {
         if ($this->options['debug']) {
-            $output = $this->options['debugOutput'] ?: 'php://stdout';
+            $output = $this->getStringOption('debugOutput') ?: 'php://stdout';
 
             if ($output == 'error_log') {
                 //Log to default logging system
