@@ -60,7 +60,7 @@ class OutputFilterXML extends OutputFilter
                 $new_object = $object->addChild($key);
                 $this->toXML($new_object, $value);
             } else {
-                $object->addChild($key, $value);
+                $object->addChild($key, is_scalar($value) ? (string) $value : null);
             }
         }
     }

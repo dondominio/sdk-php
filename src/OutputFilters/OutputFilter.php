@@ -9,8 +9,12 @@
 
 namespace Dondominio\API\OutputFilters;
 
+use Dondominio\API\Support\TypedOptions;
+
 abstract class OutputFilter
 {
+    use TypedOptions;
+
     const TYPE_JSON = 'JSON';
     const TYPE_XML = 'XML';
     const TYPE_TXT = 'TXT';

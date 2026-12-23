@@ -38,12 +38,13 @@ class OutputFilterTXT extends OutputFilter
      */
     protected function toTXT(array $item, int $indentation = 0): string {
         $txt = '';
+        $indent = $this->getStringOption('indentation');
 
         foreach ($item as $key => $value) {
             if (is_array($value)) {
-                $txt .= str_repeat($this->getOption('indentation'), $indentation) . "[$key]" . PHP_EOL . $this->toTXT($value, $indentation + 1);
+                $txt .= str_repeat($indent, $indentation) . "[$key]" . PHP_EOL . $this->toTXT($value, $indentation + 1);
             } else {
-                $txt .= str_repeat($this->getOption('indentation'), $indentation) . str_pad($key, 12) . ': ' . $value . PHP_EOL;
+                $txt .= str_repeat($indent, $indentation) . str_pad($key, 12) . ': ' . (is_scalar($value) ? (string) $value : '') . PHP_EOL;
             }
         }
 
