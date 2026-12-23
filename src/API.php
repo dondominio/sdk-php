@@ -280,11 +280,18 @@ class API
 
         [$class, $method] = explode('_', $method);
 
-        if (!property_exists($this, $class)) {
-            throw new \BadMethodCallException('Undefined module: ' . $class);
-        }
+        $module = match ($class) {
+            'account' => $this->account,
+            'contact' => $this->contact,
+            'domain' => $this->domain,
+            'tool' => $this->tool,
+            'service' => $this->service,
+            'ssl' => $this->ssl,
+            'user' => $this->user,
+            default => throw new \BadMethodCallException('Undefined module: ' . $class),
+        };
 
-        return $this->$class->proxy($method, $args);
+        return $module->proxy($method, $args);
     }
 
     /**

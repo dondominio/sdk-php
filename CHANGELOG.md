@@ -30,6 +30,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   strings or numbers, and `port` and `timeout` integers or numeric strings; otherwise
   an `\InvalidArgumentException` is thrown. `userAgent` entries without a string name
   or with a non-scalar value are ignored.
+- `API` now only dispatches calls to its wrapper modules (`account`, `contact`, `domain`,
+  `service`, `ssl`, `tool`, `user`): any other prefix (e.g. `$api->client_foo()`) throws
+  `\BadMethodCallException`. Calling a wrapper method that does not return a `Response`
+  (internal helpers such as `$api->domain_validate()`) also throws `\BadMethodCallException`.
 
 ### Removed
 - Removed the `public/` web demo.

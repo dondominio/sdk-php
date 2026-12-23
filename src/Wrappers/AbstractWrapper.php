@@ -53,7 +53,15 @@ abstract class AbstractWrapper
             );
         }
 
-        return $this->{$method}(...$args);
+        $result = $this->{$method}(...$args);
+
+        if (!$result instanceof Response) {
+            throw new \BadMethodCallException(
+                sprintf('%s::%s is not an API endpoint', static::class, $method)
+            );
+        }
+
+        return $result;
     }
 
     /**
@@ -65,7 +73,10 @@ abstract class AbstractWrapper
     {
         $options = $this->master->getOption('response');
 
-        return new Response($response, is_array($options) ? $options : []);
+        return new Response(
+            $response,
+            is_array($options) ? array_filter($options, is_string(...), ARRAY_FILTER_USE_KEY) : []
+        );
     }
 
     /**
